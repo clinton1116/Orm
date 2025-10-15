@@ -1,0 +1,19 @@
+# 忽略 results 文件夹
+   results/
+   
+   # R 相关文件
+   .Rhistory
+   .RData
+   .Rproj.user/
+   .Renviron
+   .Rprofile
+    data/   
+   # Snakemake 相关
+   .snakemake/
+   
+   # 日志文件
+   logs/
+   *.log
+   
+   # Mac 系统文件
+   .DS_Store
