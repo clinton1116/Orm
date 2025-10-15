@@ -1,0 +1,106 @@
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 5
+Rules claiming more threads will be scaled down.
+Job stats:
+job         count
+--------  -------
+all             1
+run_meth      770
+total         771
+
+Select jobs to execute...
+Execute 5 jobs...
+
+[Thu Apr 25 12:28:30 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,2.rds, meta/meth_pars/MM-vst.json, meta/run_pars/kang,dv200.json, scripts/apply_mm.R
+    output: results/kang,dv200,2,MM-vst,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,2,MM-vst,1,gx,cx,kx,sx.Rout
+    jobid: 769
+    reason: Missing output files: results/kang,dv200,2,MM-vst,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=2, mid=MM-vst, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Thu Apr 25 12:28:30 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,2.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,nill200.json, scripts/apply_scdd.R
+    output: results/kang,nill200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,2,scDD.basics,1,gx,cx,kx,sx.Rout
+    jobid: 124
+    reason: Missing output files: results/kang,nill200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=2, mid=scDD.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Thu Apr 25 12:28:30 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,2.rds, meta/meth_pars/permscdd.cpm.json, meta/run_pars/kang,db200.json, scripts/apply_permscdd.R
+    output: results/kang,db200,2,permscdd.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,2,permscdd.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 669
+    reason: Missing output files: results/kang,db200,2,permscdd.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=2, mid=permscdd.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Thu Apr 25 12:28:30 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,1.rds, meta/meth_pars/permscdd.basics.json, meta/run_pars/kang,dp200.json, scripts/apply_permscdd.R
+    output: results/kang,dp200,1,permscdd.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,1,permscdd.basics,1,gx,cx,kx,sx.Rout
+    jobid: 403
+    reason: Missing output files: results/kang,dp200,1,permscdd.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=1, mid=permscdd.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Thu Apr 25 12:28:30 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,4.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,nill200.json, scripts/apply_scdd.R
+    output: results/kang,nill200,4,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,4,scDD.basics,1,gx,cx,kx,sx.Rout
+    jobid: 126
+    reason: Missing output files: results/kang,nill200,4,scDD.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=4, mid=scDD.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu Apr 25 12:28:46 2024]
+Error in rule run_meth:
+    jobid: 124
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,2.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,nill200.json, scripts/apply_scdd.R
+    output: results/kang,nill200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,2,scDD.basics,1,gx,cx,kx,sx.Rout (check log file(s) for error details)
+    shell:
+        /usr/local/bin/R CMD BATCH --no-restore --no-save		"--args sim=data/sim_data/kang,nill200,2.rds fun=scripts/apply_scdd.R wcs=c=x,did=kang,g=x,i=2,j=1,k=x,mid=scDD.basics,s=x,sid=nill200		meth_pars=meta/meth_pars/scDD.basics.json run_pars=meta/run_pars/kang,nill200.json res=results/kang,nill200,2,scDD.basics,1,gx,cx,kx,sx.rds"		scripts/run_meth.R logs/run_meth-kang,nill200,2,scDD.basics,1,gx,cx,kx,sx.Rout
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Thu Apr 25 12:28:46 2024]
+Error in rule run_meth:
+    jobid: 403
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,1.rds, meta/meth_pars/permscdd.basics.json, meta/run_pars/kang,dp200.json, scripts/apply_permscdd.R
+    output: results/kang,dp200,1,permscdd.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,1,permscdd.basics,1,gx,cx,kx,sx.Rout (check log file(s) for error details)
+    shell:
+        /usr/local/bin/R CMD BATCH --no-restore --no-save		"--args sim=data/sim_data/kang,dp200,1.rds fun=scripts/apply_permscdd.R wcs=c=x,did=kang,g=x,i=1,j=1,k=x,mid=permscdd.basics,s=x,sid=dp200		meth_pars=meta/meth_pars/permscdd.basics.json run_pars=meta/run_pars/kang,dp200.json res=results/kang,dp200,1,permscdd.basics,1,gx,cx,kx,sx.rds"		scripts/run_meth.R logs/run_meth-kang,dp200,1,permscdd.basics,1,gx,cx,kx,sx.Rout
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Thu Apr 25 12:28:46 2024]
+Error in rule run_meth:
+    jobid: 126
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,4.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,nill200.json, scripts/apply_scdd.R
+    output: results/kang,nill200,4,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,4,scDD.basics,1,gx,cx,kx,sx.Rout (check log file(s) for error details)
+    shell:
+        /usr/local/bin/R CMD BATCH --no-restore --no-save		"--args sim=data/sim_data/kang,nill200,4.rds fun=scripts/apply_scdd.R wcs=c=x,did=kang,g=x,i=4,j=1,k=x,mid=scDD.basics,s=x,sid=nill200		meth_pars=meta/meth_pars/scDD.basics.json run_pars=meta/run_pars/kang,nill200.json res=results/kang,nill200,4,scDD.basics,1,gx,cx,kx,sx.rds"		scripts/run_meth.R logs/run_meth-kang,nill200,4,scDD.basics,1,gx,cx,kx,sx.Rout
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Thu Apr 25 12:29:29 2024]
+Finished job 769.
+1 of 771 steps (0.1%) done

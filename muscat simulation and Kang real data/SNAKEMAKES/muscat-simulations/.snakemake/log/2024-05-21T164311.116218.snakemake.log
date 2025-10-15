@@ -1,0 +1,13 @@
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 8
+Rules claiming more threads will be scaled down.
+Job stats:
+job         count
+--------  -------
+all             1
+run_meth      533
+total         534
+
+CalledProcessError in file /Users/linkun/Single-Cell_Projects/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-simulations/Snakefile, line 23:
+Command 'set -euo pipefail;  /miniconda3/envs/snakemake/bin/R CMD BATCH --no-restore --no-save scripts/sim_pars.R  'logs/sim_pars.Rout'' returned non-zero exit status 1.

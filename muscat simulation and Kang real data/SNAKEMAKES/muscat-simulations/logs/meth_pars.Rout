@@ -1,0 +1,115 @@
+
+R version 4.3.3 (2024-02-29) -- "Angel Food Cake"
+Copyright (C) 2024 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin20 (64-bit)
+
+R是自由软件，不带任何担保。
+在某些条件下你可以将其自由散布。
+用'license()'或'licence()'来看散布的详细条件。
+
+R是个合作计划，有许多人为之做出了贡献.
+用'contributors()'来看合作者的详细情况
+用'citation()'会告诉你如何在出版物中正确地引用R或R程序包。
+
+用'demo()'来看一些示范程序，用'help()'来阅读在线帮助文件，或
+用'help.start()'通过HTML浏览器来看帮助文件。
+用'q()'退出R.
+
+> # this determines which types of methods to include
+> names(ids) <- ids <- c("pb", "distinct", "mm", "scdd", "permscdd") 
+> 
+> # UPDATE PB as:
+> pb <- dplyr::bind_rows(
++   expand.grid(
++     stringsAsFactors = FALSE,
++     assay =  "counts", fun = "sum", scale = FALSE,
++     method = c("edgeR", "limma-voom"),
++     treat = c(FALSE)
++   ),
++   expand.grid(
++     stringsAsFactors = FALSE, scale = FALSE,
++     assay = c("logcounts", "vstresiduals", "linnorm", "basics"),
++     fun = "mean", method = c("limma-trend")
++   ),
++   expand.grid(
++     stringsAsFactors = FALSE, scale = FALSE,
++     assay = c("linnorm", "basics"),
++     fun = "mean", method = c("edgeR")
++   ),
++   data.frame(
++     stringsAsFactors = FALSE, scale = TRUE,
++     assay = "cpm", fun = "sum", method = c("edgeR", "limma-trend"),
++     treat = c(FALSE)
++   )
++ )
+> pb$treat[is.na(pb$treat)] <- FALSE
+> pb$id <- with(pb, sprintf("%s%s.%s.%s%s",
++                           method, ifelse(treat, "-treat", ""),
++                           fun, ifelse(scale, "scale", ""), assay))
+> 
+> # cdf (distinct) -----------------------------------------------------------------
+> distinct <- expand.grid(
++   stringsAsFactors = FALSE,
++   cores = c(3),
++   assay = c("basics", "linnorm", "logcounts", "cpm", "vstresiduals"))
+> distinct$id <- with(distinct, paste0("distinct.", assay, cores))
+> 
+> # mixed-models -----------------------------------------------------------------
+> mm <- data.frame(
++     stringsAsFactors = FALSE,
++     method = c("dream2", "nbinom", "vst"),
++     vst = c("", "", "sctransform"),
++     ddf = "Satterthwaite")
+> mm$id <- with(mm, paste0("MM-", method))
+> 
+> 
+> # scDD -------------------------------------------------------------------------
+> scdd <- data.frame(
++     stringsAsFactors = FALSE,
++     assay = c("vstresiduals", "basics", "linnorm", "cpm"))
+> scdd$id <- with(scdd, sprintf("scDD.%s", assay))
+> 
+> # permscdd -------------------------------------------------------------------------
+> permscdd <- data.frame(
++     stringsAsFactors = FALSE,
++     assay = c("vstresiduals", "basics", "linnorm", "cpm"))
+> permscdd$id <- with(permscdd, sprintf("permscdd.%s", assay))
+> 
+> # write method IDs to .csv -----------------------------------------------------
+> for (id in ids) {
++     ps <- get(id)
++     assign(id, split(ps, ps$id))
++ }
+> 
+> pars <- sapply(ids, get)
+> typs <- rep.int(ids, sapply(pars, length))
+> pars <- purrr::flatten(pars)
+> mids <- names(pars)
+> 
+> mids_df <- data.frame(
++     row.names = NULL,
++     stringsAsFactors = FALSE,
++     id = mids, type = typs)
+> 
+> write.csv(mids_df, config$mids)
+> 
+> # write method parameters to .json ---------------------------------------------
+> fns <- paste0(mids, ".json")
+> fns <- paste0(config$meth_pars, fns)
+> names(fns) <- mids
+> 
+> for (id in mids) {
++     new <- as.list(pars[[id]])
++     if (file.exists(fns[id])) {
++         old <- jsonlite::fromJSON(fns[id])
++         if (!identical(old, new))
++             write(jsonlite::toJSON(new), fns[id])
++     } else {
++         write(jsonlite::toJSON(new), fns[id])
++     }
++ }
+> 
+> 
+> proc.time()
+ 用户  系统  流逝 
+0.288 0.025 0.354 

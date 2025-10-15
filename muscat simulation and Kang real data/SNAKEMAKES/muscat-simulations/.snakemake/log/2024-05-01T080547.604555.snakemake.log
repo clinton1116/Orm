@@ -1,0 +1,2033 @@
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 4
+Rules claiming more threads will be scaled down.
+Job stats:
+job         count
+--------  -------
+all             1
+run_meth      780
+total         781
+
+Select jobs to execute...
+Execute 4 jobs...
+
+[Wed May  1 08:05:48 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,3.rds, meta/meth_pars/permscdd.vstresiduals.json, meta/run_pars/kang,de200.json, scripts/apply_permscdd.R
+    output: results/kang,de200,3,permscdd.vstresiduals,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,3,permscdd.vstresiduals,1,gx,cx,kx,sx.Rout
+    jobid: 290
+    reason: Missing output files: results/kang,de200,3,permscdd.vstresiduals,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=3, mid=permscdd.vstresiduals, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Wed May  1 08:05:48 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,1.rds, meta/meth_pars/edgeR.mean.basics.json, meta/run_pars/kang,dp200.json, scripts/apply_pb.R
+    output: results/kang,dp200,1,edgeR.mean.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,1,edgeR.mean.basics,1,gx,cx,kx,sx.Rout
+    jobid: 293
+    reason: Missing output files: results/kang,dp200,1,edgeR.mean.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=1, mid=edgeR.mean.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Wed May  1 08:05:48 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,1.rds, meta/meth_pars/limma-trend.mean.vstresiduals.json, meta/run_pars/kang,dp200.json, scripts/apply_pb.R
+    output: results/kang,dp200,1,limma-trend.mean.vstresiduals,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,1,limma-trend.mean.vstresiduals,1,gx,cx,kx,sx.Rout
+    jobid: 328
+    reason: Missing output files: results/kang,dp200,1,limma-trend.mean.vstresiduals,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=1, mid=limma-trend.mean.vstresiduals, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Wed May  1 08:05:48 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,2.rds, meta/meth_pars/permscdd.cpm.json, meta/run_pars/kang,nill200.json, scripts/apply_permscdd.R
+    output: results/kang,nill200,2,permscdd.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,2,permscdd.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 149
+    reason: Missing output files: results/kang,nill200,2,permscdd.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=2, mid=permscdd.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:06:06 2024]
+Finished job 328.
+1 of 781 steps (0.1%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:06:07 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,1.rds, meta/meth_pars/limma-trend.sum.scalecpm.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,1,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,1,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.Rout
+    jobid: 593
+    reason: Missing output files: results/kang,db200,1,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=1, mid=limma-trend.sum.scalecpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:06:09 2024]
+Finished job 293.
+2 of 781 steps (0.3%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:06:09 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,2.rds, meta/meth_pars/scDD.linnorm.json, meta/run_pars/kang,de200.json, scripts/apply_scdd.R
+    output: results/kang,de200,2,scDD.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,2,scDD.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 264
+    reason: Missing output files: results/kang,de200,2,scDD.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=2, mid=scDD.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:06:28 2024]
+Finished job 593.
+3 of 781 steps (0.4%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:06:29 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,1.rds, meta/meth_pars/scDD.cpm.json, meta/run_pars/kang,dm200.json, scripts/apply_scdd.R
+    output: results/kang,dm200,1,scDD.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,1,scDD.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 518
+    reason: Missing output files: results/kang,dm200,1,scDD.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=1, mid=scDD.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:06:40 2024]
+Finished job 264.
+4 of 781 steps (1%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:06:41 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,2.rds, meta/meth_pars/distinct.linnorm3.json, meta/run_pars/kang,dm200.json, scripts/apply_distinct.R
+    output: results/kang,dm200,2,distinct.linnorm3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,2,distinct.linnorm3,1,gx,cx,kx,sx.Rout
+    jobid: 484
+    reason: Missing output files: results/kang,dm200,2,distinct.linnorm3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=2, mid=distinct.linnorm3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:07:00 2024]
+Finished job 518.
+5 of 781 steps (1%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:07:00 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,2.rds, meta/meth_pars/edgeR.mean.linnorm.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,2,edgeR.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,2,edgeR.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 559
+    reason: Missing output files: results/kang,db200,2,edgeR.mean.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=2, mid=edgeR.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:07:32 2024]
+Finished job 559.
+6 of 781 steps (1%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:07:32 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,2.rds, meta/meth_pars/limma-trend.mean.basics.json, meta/run_pars/kang,dv200.json, scripts/apply_pb.R
+    output: results/kang,dv200,2,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,2,limma-trend.mean.basics,1,gx,cx,kx,sx.Rout
+    jobid: 704
+    reason: Missing output files: results/kang,dv200,2,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=2, mid=limma-trend.mean.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:08:01 2024]
+Finished job 704.
+7 of 781 steps (1%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:08:01 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,5.rds, meta/meth_pars/edgeR.sum.counts.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,5,edgeR.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,5,edgeR.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 567
+    reason: Missing output files: results/kang,db200,5,edgeR.sum.counts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=5, mid=edgeR.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:08:31 2024]
+Finished job 567.
+8 of 781 steps (1%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:08:31 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,3.rds, meta/meth_pars/scDD.cpm.json, meta/run_pars/kang,dm200.json, scripts/apply_scdd.R
+    output: results/kang,dm200,3,scDD.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,3,scDD.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 520
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dm200, i=3, mid=scDD.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:08:35 2024]
+Finished job 484.
+9 of 781 steps (1%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:08:35 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,5.rds, meta/meth_pars/MM-dream2.json, meta/run_pars/kang,db200.json, scripts/apply_mm.R
+    output: results/kang,db200,5,MM-dream2,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,5,MM-dream2,1,gx,cx,kx,sx.Rout
+    jobid: 632
+    reason: Missing output files: results/kang,db200,5,MM-dream2,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=5, mid=MM-dream2, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:09:03 2024]
+Finished job 520.
+10 of 781 steps (1%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:09:04 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,3.rds, meta/meth_pars/limma-trend.sum.scalecpm.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,3,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,3,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.Rout
+    jobid: 595
+    reason: Missing output files: results/kang,db200,3,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=3, mid=limma-trend.sum.scalecpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:09:24 2024]
+Finished job 595.
+11 of 781 steps (1%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:09:25 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,5.rds, meta/meth_pars/limma-trend.mean.linnorm.json, meta/run_pars/kang,de200.json, scripts/apply_pb.R
+    output: results/kang,de200,5,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,5,limma-trend.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 192
+    reason: Missing output files: results/kang,de200,5,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=5, mid=limma-trend.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:09:34 2024]
+Finished job 632.
+12 of 781 steps (2%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:09:34 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,4.rds, meta/meth_pars/limma-trend.mean.linnorm.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,4,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,4,limma-trend.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 581
+    reason: Missing output files: results/kang,db200,4,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=4, mid=limma-trend.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:09:44 2024]
+Finished job 192.
+13 of 781 steps (2%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:09:45 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,5.rds, meta/meth_pars/MM-vst.json, meta/run_pars/kang,nill200.json, scripts/apply_mm.R
+    output: results/kang,nill200,5,MM-vst,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,5,MM-vst,1,gx,cx,kx,sx.Rout
+    jobid: 122
+    reason: Missing output files: results/kang,nill200,5,MM-vst,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=5, mid=MM-vst, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:09:55 2024]
+Finished job 581.
+14 of 781 steps (2%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:09:55 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,4.rds, meta/meth_pars/scDD.linnorm.json, meta/run_pars/kang,de200.json, scripts/apply_scdd.R
+    output: results/kang,de200,4,scDD.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,4,scDD.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 266
+    reason: Missing output files: results/kang,de200,4,scDD.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=4, mid=scDD.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:10:27 2024]
+Finished job 266.
+15 of 781 steps (2%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:10:27 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,5.rds, meta/meth_pars/edgeR.sum.counts.json, meta/run_pars/kang,nill200.json, scripts/apply_pb.R
+    output: results/kang,nill200,5,edgeR.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,5,edgeR.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 47
+    reason: Missing output files: results/kang,nill200,5,edgeR.sum.counts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=5, mid=edgeR.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:10:41 2024]
+Finished job 122.
+16 of 781 steps (2%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:10:41 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,4.rds, meta/meth_pars/distinct.linnorm3.json, meta/run_pars/kang,dm200.json, scripts/apply_distinct.R
+    output: results/kang,dm200,4,distinct.linnorm3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,4,distinct.linnorm3,1,gx,cx,kx,sx.Rout
+    jobid: 486
+    reason: Missing output files: results/kang,dm200,4,distinct.linnorm3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=4, mid=distinct.linnorm3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:10:50 2024]
+Finished job 47.
+17 of 781 steps (2%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:10:50 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,3.rds, meta/meth_pars/limma-trend.mean.linnorm.json, meta/run_pars/kang,de200.json, scripts/apply_pb.R
+    output: results/kang,de200,3,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,3,limma-trend.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 190
+    reason: Missing output files: results/kang,de200,3,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=3, mid=limma-trend.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:11:20 2024]
+Finished job 190.
+18 of 781 steps (2%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:11:20 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,4.rds, meta/meth_pars/limma-trend.mean.basics.json, meta/run_pars/kang,dv200.json, scripts/apply_pb.R
+    output: results/kang,dv200,4,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,4,limma-trend.mean.basics,1,gx,cx,kx,sx.Rout
+    jobid: 706
+    reason: Missing output files: results/kang,dv200,4,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=4, mid=limma-trend.mean.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:11:52 2024]
+Finished job 706.
+19 of 781 steps (2%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:11:52 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,4.rds, meta/meth_pars/distinct.basics3.json, meta/run_pars/kang,dv200.json, scripts/apply_distinct.R
+    output: results/kang,dv200,4,distinct.basics3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,4,distinct.basics3,1,gx,cx,kx,sx.Rout
+    jobid: 736
+    reason: Missing output files: results/kang,dv200,4,distinct.basics3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=4, mid=distinct.basics3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:12:46 2024]
+Finished job 486.
+20 of 781 steps (3%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:12:47 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,5.rds, meta/meth_pars/limma-trend.mean.logcounts.json, meta/run_pars/kang,dm200.json, scripts/apply_pb.R
+    output: results/kang,dm200,5,limma-trend.mean.logcounts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,5,limma-trend.mean.logcounts,1,gx,cx,kx,sx.Rout
+    jobid: 457
+    reason: Missing output files: results/kang,dm200,5,limma-trend.mean.logcounts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=5, mid=limma-trend.mean.logcounts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:13:12 2024]
+Finished job 457.
+21 of 781 steps (3%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:13:13 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,5.rds, meta/meth_pars/scDD.cpm.json, meta/run_pars/kang,dm200.json, scripts/apply_scdd.R
+    output: results/kang,dm200,5,scDD.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,5,scDD.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 522
+    reason: Missing output files: results/kang,dm200,5,scDD.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=5, mid=scDD.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:13:53 2024]
+Finished job 522.
+22 of 781 steps (3%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:13:53 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,5.rds, meta/meth_pars/limma-trend.sum.scalecpm.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,5,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,5,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.Rout
+    jobid: 597
+    reason: Missing output files: results/kang,db200,5,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=5, mid=limma-trend.sum.scalecpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:14:20 2024]
+Finished job 597.
+23 of 781 steps (3%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:14:20 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,3.rds, meta/meth_pars/MM-dream2.json, meta/run_pars/kang,db200.json, scripts/apply_mm.R
+    output: results/kang,db200,3,MM-dream2,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,3,MM-dream2,1,gx,cx,kx,sx.Rout
+    jobid: 630
+    reason: Missing output files: results/kang,db200,3,MM-dream2,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=3, mid=MM-dream2, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:15:28 2024]
+Finished job 630.
+24 of 781 steps (3%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:15:29 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,3.rds, meta/meth_pars/distinct.linnorm3.json, meta/run_pars/kang,db200.json, scripts/apply_distinct.R
+    output: results/kang,db200,3,distinct.linnorm3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,3,distinct.linnorm3,1,gx,cx,kx,sx.Rout
+    jobid: 615
+    reason: Missing output files: results/kang,db200,3,distinct.linnorm3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=3, mid=distinct.linnorm3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:17:30 2024]
+Finished job 615.
+25 of 781 steps (3%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:17:30 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,4.rds, meta/meth_pars/MM-nbinom.json, meta/run_pars/kang,dp200.json, scripts/apply_mm.R
+    output: results/kang,dp200,4,MM-nbinom,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,4,MM-nbinom,1,gx,cx,kx,sx.Rout
+    jobid: 376
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dp200, i=4, mid=MM-nbinom, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:18:25 2024]
+Finished job 376.
+26 of 781 steps (3%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:18:25 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,1.rds, meta/meth_pars/permscdd.linnorm.json, meta/run_pars/kang,dp200.json, scripts/apply_permscdd.R
+    output: results/kang,dp200,1,permscdd.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,1,permscdd.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 413
+    reason: Missing output files: results/kang,dp200,1,permscdd.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=1, mid=permscdd.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:52:34 2024]
+Finished job 736.
+27 of 781 steps (3%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:52:35 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,1.rds, meta/meth_pars/edgeR.mean.linnorm.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,1,edgeR.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,1,edgeR.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 558
+    reason: Missing output files: results/kang,db200,1,edgeR.mean.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=1, mid=edgeR.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:53:19 2024]
+Finished job 558.
+28 of 781 steps (4%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:53:19 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,1.rds, meta/meth_pars/limma-trend.mean.logcounts.json, meta/run_pars/kang,de200.json, scripts/apply_pb.R
+    output: results/kang,de200,1,limma-trend.mean.logcounts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,1,limma-trend.mean.logcounts,1,gx,cx,kx,sx.Rout
+    jobid: 193
+    reason: Missing output files: results/kang,de200,1,limma-trend.mean.logcounts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=1, mid=limma-trend.mean.logcounts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:53:55 2024]
+Finished job 193.
+29 of 781 steps (4%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:53:56 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,3.rds, meta/meth_pars/edgeR.sum.counts.json, meta/run_pars/kang,nill200.json, scripts/apply_pb.R
+    output: results/kang,nill200,3,edgeR.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,3,edgeR.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 45
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=nill200, i=3, mid=edgeR.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:54:38 2024]
+Finished job 45.
+30 of 781 steps (4%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:54:39 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,2.rds, meta/meth_pars/limma-trend.mean.linnorm.json, meta/run_pars/kang,nill200.json, scripts/apply_pb.R
+    output: results/kang,nill200,2,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,2,limma-trend.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 59
+    reason: Missing output files: results/kang,nill200,2,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=2, mid=limma-trend.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:55:18 2024]
+Finished job 59.
+31 of 781 steps (4%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:55:19 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,2.rds, meta/meth_pars/limma-trend.sum.scalecpm.json, meta/run_pars/kang,de200.json, scripts/apply_pb.R
+    output: results/kang,de200,2,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,2,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.Rout
+    jobid: 204
+    reason: Missing output files: results/kang,de200,2,limma-trend.sum.scalecpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=2, mid=limma-trend.sum.scalecpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:55:57 2024]
+Finished job 204.
+32 of 781 steps (4%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:55:58 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,2.rds, meta/meth_pars/edgeR.mean.basics.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,2,edgeR.mean.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,2,edgeR.mean.basics,1,gx,cx,kx,sx.Rout
+    jobid: 554
+    reason: Missing output files: results/kang,db200,2,edgeR.mean.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=2, mid=edgeR.mean.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:56:40 2024]
+Finished job 554.
+33 of 781 steps (4%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 08:56:41 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/distinct.vstresiduals3.json, meta/run_pars/kang,dp200.json, scripts/apply_distinct.R
+    output: results/kang,dp200,2,distinct.vstresiduals3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,distinct.vstresiduals3,1,gx,cx,kx,sx.Rout
+    jobid: 364
+    reason: Missing output files: results/kang,dp200,2,distinct.vstresiduals3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=2, mid=distinct.vstresiduals3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 09:00:15 2024]
+Finished job 364.
+34 of 781 steps (4%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 09:00:15 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,2.rds, meta/meth_pars/limma-trend.mean.linnorm.json, meta/run_pars/kang,de200.json, scripts/apply_pb.R
+    output: results/kang,de200,2,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,2,limma-trend.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 189
+    reason: Missing output files: results/kang,de200,2,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=2, mid=limma-trend.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 09:00:52 2024]
+Finished job 189.
+35 of 781 steps (4%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 09:00:53 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,2.rds, meta/meth_pars/scDD.vstresiduals.json, meta/run_pars/kang,nill200.json, scripts/apply_scdd.R
+    output: results/kang,nill200,2,scDD.vstresiduals,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,2,scDD.vstresiduals,1,gx,cx,kx,sx.Rout
+    jobid: 139
+    reason: Missing output files: results/kang,nill200,2,scDD.vstresiduals,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=2, mid=scDD.vstresiduals, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 09:01:44 2024]
+Finished job 139.
+36 of 781 steps (5%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 09:01:45 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,2.rds, meta/meth_pars/permscdd.cpm.json, meta/run_pars/kang,dv200.json, scripts/apply_permscdd.R
+    output: results/kang,dv200,2,permscdd.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,2,permscdd.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 799
+    reason: Missing output files: results/kang,dv200,2,permscdd.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=2, mid=permscdd.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:09:12 2024]
+Finished job 149.
+37 of 781 steps (5%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:09:13 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,2.rds, meta/meth_pars/distinct.basics3.json, meta/run_pars/kang,de200.json, scripts/apply_distinct.R
+    output: results/kang,de200,2,distinct.basics3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,2,distinct.basics3,1,gx,cx,kx,sx.Rout
+    jobid: 214
+    reason: Missing output files: results/kang,de200,2,distinct.basics3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=2, mid=distinct.basics3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:09:53 2024]
+Finished job 290.
+38 of 781 steps (5%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:09:54 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/distinct.basics3.json, meta/run_pars/kang,dp200.json, scripts/apply_distinct.R
+    output: results/kang,dp200,2,distinct.basics3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,distinct.basics3,1,gx,cx,kx,sx.Rout
+    jobid: 344
+    reason: Missing output files: results/kang,dp200,2,distinct.basics3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=2, mid=distinct.basics3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:11:00 2024]
+Finished job 214.
+39 of 781 steps (5%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:11:00 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,2.rds, meta/meth_pars/MM-nbinom.json, meta/run_pars/kang,dm200.json, scripts/apply_mm.R
+    output: results/kang,dm200,2,MM-nbinom,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,2,MM-nbinom,1,gx,cx,kx,sx.Rout
+    jobid: 504
+    reason: Missing output files: results/kang,dm200,2,MM-nbinom,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=2, mid=MM-nbinom, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:11:40 2024]
+Finished job 344.
+40 of 781 steps (5%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:11:40 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,2.rds, meta/meth_pars/distinct.cpm3.json, meta/run_pars/kang,dm200.json, scripts/apply_distinct.R
+    output: results/kang,dm200,2,distinct.cpm3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,2,distinct.cpm3,1,gx,cx,kx,sx.Rout
+    jobid: 479
+    reason: Missing output files: results/kang,dm200,2,distinct.cpm3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=2, mid=distinct.cpm3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:11:48 2024]
+Finished job 504.
+41 of 781 steps (5%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:11:48 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,5.rds, meta/meth_pars/scDD.cpm.json, meta/run_pars/kang,de200.json, scripts/apply_scdd.R
+    output: results/kang,de200,5,scDD.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,5,scDD.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 262
+    reason: Missing output files: results/kang,de200,5,scDD.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=5, mid=scDD.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:12:18 2024]
+Finished job 262.
+42 of 781 steps (5%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:12:18 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,1.rds, meta/meth_pars/limma-trend.mean.basics.json, meta/run_pars/kang,dm200.json, scripts/apply_pb.R
+    output: results/kang,dm200,1,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,1,limma-trend.mean.basics,1,gx,cx,kx,sx.Rout
+    jobid: 443
+    reason: Missing output files: results/kang,dm200,1,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=1, mid=limma-trend.mean.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:12:37 2024]
+Finished job 443.
+43 of 781 steps (6%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:12:37 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,2.rds, meta/meth_pars/edgeR.sum.scalecpm.json, meta/run_pars/kang,dv200.json, scripts/apply_pb.R
+    output: results/kang,dv200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.Rout
+    jobid: 699
+    reason: Missing output files: results/kang,dv200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=2, mid=edgeR.sum.scalecpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:13:00 2024]
+Finished job 699.
+44 of 781 steps (6%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:13:00 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,2.rds, meta/meth_pars/scDD.cpm.json, meta/run_pars/kang,dv200.json, scripts/apply_scdd.R
+    output: results/kang,dv200,2,scDD.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,2,scDD.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 779
+    reason: Missing output files: results/kang,dv200,2,scDD.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=2, mid=scDD.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:13:13 2024]
+Finished job 479.
+45 of 781 steps (6%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:13:14 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,2.rds, meta/meth_pars/MM-nbinom.json, meta/run_pars/kang,db200.json, scripts/apply_mm.R
+    output: results/kang,db200,2,MM-nbinom,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,2,MM-nbinom,1,gx,cx,kx,sx.Rout
+    jobid: 634
+    reason: Missing output files: results/kang,db200,2,MM-nbinom,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=2, mid=MM-nbinom, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:13:26 2024]
+Finished job 779.
+46 of 781 steps (6%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:13:26 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,2.rds, meta/meth_pars/distinct.cpm3.json, meta/run_pars/kang,dv200.json, scripts/apply_distinct.R
+    output: results/kang,dv200,2,distinct.cpm3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,2,distinct.cpm3,1,gx,cx,kx,sx.Rout
+    jobid: 739
+    reason: Missing output files: results/kang,dv200,2,distinct.cpm3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=2, mid=distinct.cpm3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:14:07 2024]
+Finished job 634.
+47 of 781 steps (6%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:14:08 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,3.rds, meta/meth_pars/limma-voom.sum.counts.json, meta/run_pars/kang,dp200.json, scripts/apply_pb.R
+    output: results/kang,dp200,3,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,3,limma-voom.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 340
+    reason: Missing output files: results/kang,dp200,3,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=3, mid=limma-voom.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:14:21 2024]
+Finished job 413.
+48 of 781 steps (6%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:14:22 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,2.rds, meta/meth_pars/permscdd.cpm.json, meta/run_pars/kang,db200.json, scripts/apply_permscdd.R
+    output: results/kang,db200,2,permscdd.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,2,permscdd.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 669
+    reason: Missing output files: results/kang,db200,2,permscdd.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=2, mid=permscdd.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:14:31 2024]
+Finished job 340.
+49 of 781 steps (6%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:14:32 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,3.rds, meta/meth_pars/edgeR.mean.linnorm.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,3,edgeR.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,3,edgeR.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 560
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=db200, i=3, mid=edgeR.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:15:01 2024]
+Finished job 560.
+50 of 781 steps (6%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:15:02 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,4.rds, meta/meth_pars/permscdd.cpm.json, meta/run_pars/kang,db200.json, scripts/apply_permscdd.R
+    output: results/kang,db200,4,permscdd.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,4,permscdd.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 671
+    reason: Missing output files: results/kang,db200,4,permscdd.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=4, mid=permscdd.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:18:41 2024]
+Finished job 739.
+51 of 781 steps (7%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:18:41 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,2.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,nill200.json, scripts/apply_scdd.R
+    output: results/kang,nill200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,2,scDD.basics,1,gx,cx,kx,sx.Rout
+    jobid: 124
+    reason: Missing output files: results/kang,nill200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=2, mid=scDD.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 14:19:32 2024]
+Finished job 124.
+52 of 781 steps (7%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 14:19:33 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,4.rds, meta/meth_pars/distinct.cpm3.json, meta/run_pars/kang,dv200.json, scripts/apply_distinct.R
+    output: results/kang,dv200,4,distinct.cpm3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,4,distinct.cpm3,1,gx,cx,kx,sx.Rout
+    jobid: 741
+    reason: Missing output files: results/kang,dv200,4,distinct.cpm3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=4, mid=distinct.cpm3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 15:02:38 2024]
+Finished job 741.
+53 of 781 steps (7%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 15:02:39 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,2.rds, meta/meth_pars/limma-trend.mean.vstresiduals.json, meta/run_pars/kang,nill200.json, scripts/apply_pb.R
+    output: results/kang,nill200,2,limma-trend.mean.vstresiduals,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,2,limma-trend.mean.vstresiduals,1,gx,cx,kx,sx.Rout
+    jobid: 69
+    reason: Missing output files: results/kang,nill200,2,limma-trend.mean.vstresiduals,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=2, mid=limma-trend.mean.vstresiduals, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 15:03:14 2024]
+Finished job 69.
+54 of 781 steps (7%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 15:03:14 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,4.rds, meta/meth_pars/distinct.basics3.json, meta/run_pars/kang,nill200.json, scripts/apply_distinct.R
+    output: results/kang,nill200,4,distinct.basics3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,4,distinct.basics3,1,gx,cx,kx,sx.Rout
+    jobid: 86
+    reason: Missing output files: results/kang,nill200,4,distinct.basics3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=4, mid=distinct.basics3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 15:04:53 2024]
+Finished job 86.
+55 of 781 steps (7%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 15:04:54 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,2.rds, meta/meth_pars/limma-voom.sum.counts.json, meta/run_pars/kang,dv200.json, scripts/apply_pb.R
+    output: results/kang,dv200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 729
+    reason: Missing output files: results/kang,dv200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=2, mid=limma-voom.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 15:05:29 2024]
+Finished job 729.
+56 of 781 steps (7%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 15:05:30 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,5.rds, meta/meth_pars/limma-trend.mean.logcounts.json, meta/run_pars/kang,de200.json, scripts/apply_pb.R
+    output: results/kang,de200,5,limma-trend.mean.logcounts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,5,limma-trend.mean.logcounts,1,gx,cx,kx,sx.Rout
+    jobid: 197
+    reason: Missing output files: results/kang,de200,5,limma-trend.mean.logcounts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=5, mid=limma-trend.mean.logcounts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 15:06:01 2024]
+Finished job 197.
+57 of 781 steps (7%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 15:06:02 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,5.rds, meta/meth_pars/limma-voom.sum.counts.json, meta/run_pars/kang,dp200.json, scripts/apply_pb.R
+    output: results/kang,dp200,5,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,5,limma-voom.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 342
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dp200, i=5, mid=limma-voom.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 15:06:32 2024]
+Finished job 342.
+58 of 781 steps (7%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 15:06:32 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,5.rds, meta/meth_pars/edgeR.mean.linnorm.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,5,edgeR.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,5,edgeR.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 562
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=db200, i=5, mid=edgeR.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 15:07:05 2024]
+Finished job 562.
+59 of 781 steps (8%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 15:07:06 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/distinct.logcounts3.json, meta/run_pars/kang,dp200.json, scripts/apply_distinct.R
+    output: results/kang,dp200,2,distinct.logcounts3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,distinct.logcounts3,1,gx,cx,kx,sx.Rout
+    jobid: 359
+    reason: Missing output files: results/kang,dp200,2,distinct.logcounts3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=2, mid=distinct.logcounts3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 15:10:35 2024]
+Finished job 359.
+60 of 781 steps (8%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 15:10:36 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,2.rds, meta/meth_pars/permscdd.linnorm.json, meta/run_pars/kang,dv200.json, scripts/apply_permscdd.R
+    output: results/kang,dv200,2,permscdd.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,2,permscdd.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 804
+    reason: Missing output files: results/kang,dv200,2,permscdd.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=2, mid=permscdd.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 21:23:46 2024]
+Finished job 669.
+61 of 781 steps (8%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 21:23:46 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,2.rds, meta/meth_pars/distinct.cpm3.json, meta/run_pars/kang,de200.json, scripts/apply_distinct.R
+    output: results/kang,de200,2,distinct.cpm3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,2,distinct.cpm3,1,gx,cx,kx,sx.Rout
+    jobid: 219
+    reason: Missing output files: results/kang,de200,2,distinct.cpm3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=2, mid=distinct.cpm3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 21:25:58 2024]
+Finished job 219.
+62 of 781 steps (8%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 21:25:58 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,5.rds, meta/meth_pars/permscdd.linnorm.json, meta/run_pars/kang,dp200.json, scripts/apply_permscdd.R
+    output: results/kang,dp200,5,permscdd.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,5,permscdd.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 417
+    reason: Missing output files: results/kang,dp200,5,permscdd.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=5, mid=permscdd.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 21:28:44 2024]
+Finished job 671.
+63 of 781 steps (8%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 21:28:45 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,1.rds, meta/meth_pars/limma-voom.sum.counts.json, meta/run_pars/kang,nill200.json, scripts/apply_pb.R
+    output: results/kang,nill200,1,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,1,limma-voom.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 78
+    reason: Missing output files: results/kang,nill200,1,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=1, mid=limma-voom.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 21:29:28 2024]
+Finished job 78.
+64 of 781 steps (8%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 21:29:29 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,3.rds, meta/meth_pars/limma-voom.sum.counts.json, meta/run_pars/kang,nill200.json, scripts/apply_pb.R
+    output: results/kang,nill200,3,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,3,limma-voom.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 80
+    reason: Missing output files: results/kang,nill200,3,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=3, mid=limma-voom.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 21:30:07 2024]
+Finished job 80.
+65 of 781 steps (8%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 21:30:08 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,2.rds, meta/meth_pars/distinct.basics3.json, meta/run_pars/kang,nill200.json, scripts/apply_distinct.R
+    output: results/kang,nill200,2,distinct.basics3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,2,distinct.basics3,1,gx,cx,kx,sx.Rout
+    jobid: 84
+    reason: Missing output files: results/kang,nill200,2,distinct.basics3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=2, mid=distinct.basics3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 21:32:00 2024]
+Finished job 84.
+66 of 781 steps (8%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 21:32:01 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,3.rds, meta/meth_pars/limma-trend.mean.logcounts.json, meta/run_pars/kang,de200.json, scripts/apply_pb.R
+    output: results/kang,de200,3,limma-trend.mean.logcounts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,3,limma-trend.mean.logcounts,1,gx,cx,kx,sx.Rout
+    jobid: 195
+    reason: Missing output files: results/kang,de200,3,limma-trend.mean.logcounts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=3, mid=limma-trend.mean.logcounts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 21:32:34 2024]
+Finished job 195.
+67 of 781 steps (9%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Wed May  1 21:32:34 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,3.rds, meta/meth_pars/permscdd.linnorm.json, meta/run_pars/kang,dp200.json, scripts/apply_permscdd.R
+    output: results/kang,dp200,3,permscdd.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,3,permscdd.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 415
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dp200, i=3, mid=permscdd.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:21:43 2024]
+Finished job 417.
+68 of 781 steps (9%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:21:45 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,2.rds, meta/meth_pars/distinct.logcounts3.json, meta/run_pars/kang,de200.json, scripts/apply_distinct.R
+    output: results/kang,de200,2,distinct.logcounts3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,2,distinct.logcounts3,1,gx,cx,kx,sx.Rout
+    jobid: 229
+    reason: Missing output files: results/kang,de200,2,distinct.logcounts3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=2, mid=distinct.logcounts3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:24:19 2024]
+Finished job 229.
+69 of 781 steps (9%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:24:19 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,2.rds, meta/meth_pars/limma-trend.mean.logcounts.json, meta/run_pars/kang,de200.json, scripts/apply_pb.R
+    output: results/kang,de200,2,limma-trend.mean.logcounts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,2,limma-trend.mean.logcounts,1,gx,cx,kx,sx.Rout
+    jobid: 194
+    reason: Missing output files: results/kang,de200,2,limma-trend.mean.logcounts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=2, mid=limma-trend.mean.logcounts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:24:42 2024]
+Finished job 194.
+70 of 781 steps (9%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:24:42 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,4.rds, meta/meth_pars/distinct.logcounts3.json, meta/run_pars/kang,de200.json, scripts/apply_distinct.R
+    output: results/kang,de200,4,distinct.logcounts3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,4,distinct.logcounts3,1,gx,cx,kx,sx.Rout
+    jobid: 231
+    reason: Missing output files: results/kang,de200,4,distinct.logcounts3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=4, mid=distinct.logcounts3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:26:54 2024]
+Finished job 231.
+71 of 781 steps (9%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:26:54 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,2.rds, meta/meth_pars/limma-voom.sum.counts.json, meta/run_pars/kang,de200.json, scripts/apply_pb.R
+    output: results/kang,de200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 209
+    reason: Missing output files: results/kang,de200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=2, mid=limma-voom.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:27:21 2024]
+Finished job 209.
+72 of 781 steps (9%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:27:21 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,5.rds, meta/meth_pars/permscdd.cpm.json, meta/run_pars/kang,dv200.json, scripts/apply_permscdd.R
+    output: results/kang,dv200,5,permscdd.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,5,permscdd.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 802
+    reason: Missing output files: results/kang,dv200,5,permscdd.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=5, mid=permscdd.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:41:12 2024]
+Finished job 415.
+73 of 781 steps (9%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:41:14 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,2.rds, meta/meth_pars/scDD.linnorm.json, meta/run_pars/kang,db200.json, scripts/apply_scdd.R
+    output: results/kang,db200,2,scDD.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,2,scDD.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 654
+    reason: Missing output files: results/kang,db200,2,scDD.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=2, mid=scDD.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:42:18 2024]
+Finished job 654.
+74 of 781 steps (9%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:42:19 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,1.rds, meta/meth_pars/limma-trend.mean.linnorm.json, meta/run_pars/kang,dm200.json, scripts/apply_pb.R
+    output: results/kang,dm200,1,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,1,limma-trend.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 448
+    reason: Missing output files: results/kang,dm200,1,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=1, mid=limma-trend.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:42:53 2024]
+Finished job 448.
+75 of 781 steps (10%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:42:54 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,2.rds, meta/meth_pars/edgeR.sum.counts.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,2,edgeR.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,2,edgeR.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 564
+    reason: Missing output files: results/kang,db200,2,edgeR.sum.counts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=2, mid=edgeR.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:43:33 2024]
+Finished job 564.
+76 of 781 steps (10%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:43:33 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,2.rds, meta/meth_pars/edgeR.sum.scalecpm.json, meta/run_pars/kang,nill200.json, scripts/apply_pb.R
+    output: results/kang,nill200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.Rout
+    jobid: 49
+    reason: Missing output files: results/kang,nill200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=2, mid=edgeR.sum.scalecpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:44:13 2024]
+Finished job 49.
+77 of 781 steps (10%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:44:13 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,2.rds, meta/meth_pars/scDD.linnorm.json, meta/run_pars/kang,dv200.json, scripts/apply_scdd.R
+    output: results/kang,dv200,2,scDD.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,2,scDD.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 784
+    reason: Missing output files: results/kang,dv200,2,scDD.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=2, mid=scDD.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:45:26 2024]
+Finished job 784.
+78 of 781 steps (10%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:45:27 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,2.rds, meta/meth_pars/scDD.vstresiduals.json, meta/run_pars/kang,de200.json, scripts/apply_scdd.R
+    output: results/kang,de200,2,scDD.vstresiduals,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,2,scDD.vstresiduals,1,gx,cx,kx,sx.Rout
+    jobid: 269
+    reason: Missing output files: results/kang,de200,2,scDD.vstresiduals,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=2, mid=scDD.vstresiduals, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:46:08 2024]
+Finished job 269.
+79 of 781 steps (10%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:46:09 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,2.rds, meta/meth_pars/limma-trend.mean.vstresiduals.json, meta/run_pars/kang,de200.json, scripts/apply_pb.R
+    output: results/kang,de200,2,limma-trend.mean.vstresiduals,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,2,limma-trend.mean.vstresiduals,1,gx,cx,kx,sx.Rout
+    jobid: 199
+    reason: Missing output files: results/kang,de200,2,limma-trend.mean.vstresiduals,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=2, mid=limma-trend.mean.vstresiduals, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:46:36 2024]
+Finished job 199.
+80 of 781 steps (10%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:46:36 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,3.rds, meta/meth_pars/limma-trend.mean.linnorm.json, meta/run_pars/kang,dm200.json, scripts/apply_pb.R
+    output: results/kang,dm200,3,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,3,limma-trend.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 450
+    reason: Missing output files: results/kang,dm200,3,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=3, mid=limma-trend.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:47:07 2024]
+Finished job 450.
+81 of 781 steps (10%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:47:08 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/edgeR.mean.basics.json, meta/run_pars/kang,dp200.json, scripts/apply_pb.R
+    output: results/kang,dp200,2,edgeR.mean.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,edgeR.mean.basics,1,gx,cx,kx,sx.Rout
+    jobid: 294
+    reason: Missing output files: results/kang,dp200,2,edgeR.mean.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=2, mid=edgeR.mean.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:47:42 2024]
+Finished job 294.
+82 of 781 steps (10%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:47:43 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,2.rds, meta/meth_pars/distinct.linnorm3.json, meta/run_pars/kang,dv200.json, scripts/apply_distinct.R
+    output: results/kang,dv200,2,distinct.linnorm3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,2,distinct.linnorm3,1,gx,cx,kx,sx.Rout
+    jobid: 744
+    reason: Missing output files: results/kang,dv200,2,distinct.linnorm3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=2, mid=distinct.linnorm3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:55:08 2024]
+Finished job 744.
+83 of 781 steps (11%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:55:08 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,dp200.json, scripts/apply_scdd.R
+    output: results/kang,dp200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,scDD.basics,1,gx,cx,kx,sx.Rout
+    jobid: 384
+    reason: Missing output files: results/kang,dp200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=2, mid=scDD.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:55:49 2024]
+Finished job 384.
+84 of 781 steps (11%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:55:50 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,4.rds, meta/meth_pars/edgeR.sum.scalecpm.json, meta/run_pars/kang,nill200.json, scripts/apply_pb.R
+    output: results/kang,nill200,4,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,4,edgeR.sum.scalecpm,1,gx,cx,kx,sx.Rout
+    jobid: 51
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=nill200, i=4, mid=edgeR.sum.scalecpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:56:20 2024]
+Finished job 51.
+85 of 781 steps (11%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:56:20 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,4.rds, meta/meth_pars/edgeR.mean.basics.json, meta/run_pars/kang,db200.json, scripts/apply_pb.R
+    output: results/kang,db200,4,edgeR.mean.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,4,edgeR.mean.basics,1,gx,cx,kx,sx.Rout
+    jobid: 556
+    reason: Missing output files: results/kang,db200,4,edgeR.mean.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=4, mid=edgeR.mean.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:56:50 2024]
+Finished job 556.
+86 of 781 steps (11%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:56:50 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,4.rds, meta/meth_pars/edgeR.sum.scalecpm.json, meta/run_pars/kang,dv200.json, scripts/apply_pb.R
+    output: results/kang,dv200,4,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,4,edgeR.sum.scalecpm,1,gx,cx,kx,sx.Rout
+    jobid: 701
+    reason: Missing output files: results/kang,dv200,4,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=4, mid=edgeR.sum.scalecpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:57:32 2024]
+Finished job 701.
+87 of 781 steps (11%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:57:32 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,5.rds, meta/meth_pars/limma-trend.mean.linnorm.json, meta/run_pars/kang,dm200.json, scripts/apply_pb.R
+    output: results/kang,dm200,5,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,5,limma-trend.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 452
+    reason: Missing output files: results/kang,dm200,5,limma-trend.mean.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=5, mid=limma-trend.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 04:58:05 2024]
+Finished job 452.
+88 of 781 steps (11%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 04:58:05 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,1.rds, meta/meth_pars/permscdd.cpm.json, meta/run_pars/kang,db200.json, scripts/apply_permscdd.R
+    output: results/kang,db200,1,permscdd.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,1,permscdd.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 668
+    reason: Missing output files: results/kang,db200,1,permscdd.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=1, mid=permscdd.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 09:56:35 2024]
+Finished job 799.
+89 of 781 steps (11%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 09:56:35 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,4.rds, meta/meth_pars/scDD.vstresiduals.json, meta/run_pars/kang,de200.json, scripts/apply_scdd.R
+    output: results/kang,de200,4,scDD.vstresiduals,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,4,scDD.vstresiduals,1,gx,cx,kx,sx.Rout
+    jobid: 271
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=de200, i=4, mid=scDD.vstresiduals, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 09:57:16 2024]
+Finished job 271.
+90 of 781 steps (12%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 09:57:16 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,3.rds, meta/meth_pars/edgeR.mean.linnorm.json, meta/run_pars/kang,dv200.json, scripts/apply_pb.R
+    output: results/kang,dv200,3,edgeR.mean.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,3,edgeR.mean.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 690
+    reason: Missing output files: results/kang,dv200,3,edgeR.mean.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=3, mid=edgeR.mean.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 09:57:54 2024]
+Finished job 690.
+91 of 781 steps (12%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 09:57:54 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/limma-voom.sum.counts.json, meta/run_pars/kang,dp200.json, scripts/apply_pb.R
+    output: results/kang,dp200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 339
+    reason: Missing output files: results/kang,dp200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=2, mid=limma-voom.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 09:58:29 2024]
+Finished job 339.
+92 of 781 steps (12%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 09:58:30 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,1.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,nill200.json, scripts/apply_scdd.R
+    output: results/kang,nill200,1,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,1,scDD.basics,1,gx,cx,kx,sx.Rout
+    jobid: 123
+    reason: Missing output files: results/kang,nill200,1,scDD.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=1, mid=scDD.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 09:59:21 2024]
+Finished job 123.
+93 of 781 steps (12%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 09:59:22 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/MM-dream2.json, meta/run_pars/kang,dp200.json, scripts/apply_mm.R
+    output: results/kang,dp200,2,MM-dream2,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,MM-dream2,1,gx,cx,kx,sx.Rout
+    jobid: 369
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dp200, i=2, mid=MM-dream2, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 10:00:41 2024]
+Finished job 369.
+94 of 781 steps (12%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 10:00:42 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,1.rds, meta/meth_pars/MM-nbinom.json, meta/run_pars/kang,db200.json, scripts/apply_mm.R
+    output: results/kang,db200,1,MM-nbinom,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,1,MM-nbinom,1,gx,cx,kx,sx.Rout
+    jobid: 633
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=db200, i=1, mid=MM-nbinom, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 10:02:04 2024]
+Finished job 633.
+95 of 781 steps (12%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 10:02:05 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,2.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,dm200.json, scripts/apply_scdd.R
+    output: results/kang,dm200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,2,scDD.basics,1,gx,cx,kx,sx.Rout
+    jobid: 514
+    reason: Missing output files: results/kang,dm200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=2, mid=scDD.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 10:02:59 2024]
+Finished job 514.
+96 of 781 steps (12%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 10:03:00 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,1.rds, meta/meth_pars/scDD.cpm.json, meta/run_pars/kang,dv200.json, scripts/apply_scdd.R
+    output: results/kang,dv200,1,scDD.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,1,scDD.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 778
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dv200, i=1, mid=scDD.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 10:04:21 2024]
+Finished job 778.
+97 of 781 steps (12%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 10:04:21 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/permscdd.linnorm.json, meta/run_pars/kang,dp200.json, scripts/apply_permscdd.R
+    output: results/kang,dp200,2,permscdd.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,permscdd.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 414
+    reason: Missing output files: results/kang,dp200,2,permscdd.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=2, mid=permscdd.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 12:07:20 2024]
+Finished job 668.
+98 of 781 steps (13%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 12:07:21 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/MM-vst.json, meta/run_pars/kang,dp200.json, scripts/apply_mm.R
+    output: results/kang,dp200,2,MM-vst,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,MM-vst,1,gx,cx,kx,sx.Rout
+    jobid: 379
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dp200, i=2, mid=MM-vst, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 12:08:45 2024]
+Finished job 379.
+99 of 781 steps (13%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 12:08:46 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,2.rds, meta/meth_pars/limma-trend.mean.basics.json, meta/run_pars/kang,dm200.json, scripts/apply_pb.R
+    output: results/kang,dm200,2,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,2,limma-trend.mean.basics,1,gx,cx,kx,sx.Rout
+    jobid: 444
+    reason: Missing output files: results/kang,dm200,2,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=2, mid=limma-trend.mean.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 12:09:31 2024]
+Finished job 444.
+100 of 781 steps (13%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 12:09:31 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,2.rds, meta/meth_pars/scDD.linnorm.json, meta/run_pars/kang,dm200.json, scripts/apply_scdd.R
+    output: results/kang,dm200,2,scDD.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,2,scDD.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 524
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dm200, i=2, mid=scDD.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 12:10:28 2024]
+Finished job 524.
+101 of 781 steps (13%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 12:10:29 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,2.rds, meta/meth_pars/permscdd.vstresiduals.json, meta/run_pars/kang,dv200.json, scripts/apply_permscdd.R
+    output: results/kang,dv200,2,permscdd.vstresiduals,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,2,permscdd.vstresiduals,1,gx,cx,kx,sx.Rout
+    jobid: 809
+    reason: Missing output files: results/kang,dv200,2,permscdd.vstresiduals,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=2, mid=permscdd.vstresiduals, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:06:01 2024]
+Finished job 414.
+102 of 781 steps (13%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:06:01 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,3.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,nill200.json, scripts/apply_scdd.R
+    output: results/kang,nill200,3,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,3,scDD.basics,1,gx,cx,kx,sx.Rout
+    jobid: 125
+    reason: Missing output files: results/kang,nill200,3,scDD.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=3, mid=scDD.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:06:03 2024]
+Finished job 804.
+103 of 781 steps (13%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:06:03 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,2.rds, meta/meth_pars/limma-voom.sum.counts.json, meta/run_pars/kang,nill200.json, scripts/apply_pb.R
+    output: results/kang,nill200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 79
+    reason: Missing output files: results/kang,nill200,2,limma-voom.sum.counts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=2, mid=limma-voom.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:06:31 2024]
+Finished job 79.
+104 of 781 steps (13%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:06:32 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,3.rds, meta/meth_pars/MM-nbinom.json, meta/run_pars/kang,db200.json, scripts/apply_mm.R
+    output: results/kang,db200,3,MM-nbinom,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,3,MM-nbinom,1,gx,cx,kx,sx.Rout
+    jobid: 635
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=db200, i=3, mid=MM-nbinom, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:06:39 2024]
+Finished job 125.
+105 of 781 steps (13%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:06:40 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/MM-nbinom.json, meta/run_pars/kang,dp200.json, scripts/apply_mm.R
+    output: results/kang,dp200,2,MM-nbinom,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,MM-nbinom,1,gx,cx,kx,sx.Rout
+    jobid: 374
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dp200, i=2, mid=MM-nbinom, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:07:33 2024]
+Finished job 635.
+106 of 781 steps (14%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:07:33 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,3.rds, meta/meth_pars/scDD.cpm.json, meta/run_pars/kang,dv200.json, scripts/apply_scdd.R
+    output: results/kang,dv200,3,scDD.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,3,scDD.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 780
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dv200, i=3, mid=scDD.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:07:41 2024]
+Finished job 374.
+107 of 781 steps (14%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:07:41 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,5.rds, meta/meth_pars/MM-nbinom.json, meta/run_pars/kang,nill200.json, scripts/apply_mm.R
+    output: results/kang,nill200,5,MM-nbinom,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,5,MM-nbinom,1,gx,cx,kx,sx.Rout
+    jobid: 117
+    reason: Missing output files: results/kang,nill200,5,MM-nbinom,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=5, mid=MM-nbinom, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:08:13 2024]
+Finished job 780.
+108 of 781 steps (14%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:08:13 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,5.rds, meta/meth_pars/limma-trend.mean.basics.json, meta/run_pars/kang,dm200.json, scripts/apply_pb.R
+    output: results/kang,dm200,5,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,5,limma-trend.mean.basics,1,gx,cx,kx,sx.Rout
+    jobid: 447
+    reason: Missing output files: results/kang,dm200,5,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dm200, i=5, mid=limma-trend.mean.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:08:33 2024]
+Finished job 447.
+109 of 781 steps (14%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:08:33 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,5.rds, meta/meth_pars/edgeR.sum.scalecpm.json, meta/run_pars/kang,dp200.json, scripts/apply_pb.R
+    output: results/kang,dp200,5,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,5,edgeR.sum.scalecpm,1,gx,cx,kx,sx.Rout
+    jobid: 312
+    reason: Missing output files: results/kang,dp200,5,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=5, mid=edgeR.sum.scalecpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:08:45 2024]
+Finished job 117.
+110 of 781 steps (14%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:08:45 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,5.rds, meta/meth_pars/limma-trend.mean.vstresiduals.json, meta/run_pars/kang,dp200.json, scripts/apply_pb.R
+    output: results/kang,dp200,5,limma-trend.mean.vstresiduals,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,5,limma-trend.mean.vstresiduals,1,gx,cx,kx,sx.Rout
+    jobid: 332
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dp200, i=5, mid=limma-trend.mean.vstresiduals, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:08:54 2024]
+Finished job 312.
+111 of 781 steps (14%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:08:54 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,5.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,nill200.json, scripts/apply_scdd.R
+    output: results/kang,nill200,5,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,5,scDD.basics,1,gx,cx,kx,sx.Rout
+    jobid: 127
+    reason: Missing output files: results/kang,nill200,5,scDD.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=5, mid=scDD.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:09:04 2024]
+Finished job 332.
+112 of 781 steps (14%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:09:04 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,5.rds, meta/meth_pars/scDD.cpm.json, meta/run_pars/kang,dv200.json, scripts/apply_scdd.R
+    output: results/kang,dv200,5,scDD.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,5,scDD.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 782
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dv200, i=5, mid=scDD.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:09:25 2024]
+Finished job 127.
+113 of 781 steps (14%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:09:25 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,3.rds, meta/meth_pars/permscdd.cpm.json, meta/run_pars/kang,db200.json, scripts/apply_permscdd.R
+    output: results/kang,db200,3,permscdd.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,3,permscdd.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 670
+    reason: Missing output files: results/kang,db200,3,permscdd.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=3, mid=permscdd.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:09:42 2024]
+Finished job 782.
+114 of 781 steps (15%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:09:42 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,5.rds, meta/meth_pars/MM-nbinom.json, meta/run_pars/kang,db200.json, scripts/apply_mm.R
+    output: results/kang,db200,5,MM-nbinom,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,5,MM-nbinom,1,gx,cx,kx,sx.Rout
+    jobid: 637
+    reason: Missing output files: results/kang,db200,5,MM-nbinom,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=5, mid=MM-nbinom, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:10:54 2024]
+Finished job 637.
+115 of 781 steps (15%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:10:54 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,4.rds, meta/meth_pars/scDD.linnorm.json, meta/run_pars/kang,dm200.json, scripts/apply_scdd.R
+    output: results/kang,dm200,4,scDD.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,4,scDD.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 526
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dm200, i=4, mid=scDD.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu May  2 17:11:39 2024]
+Finished job 526.
+116 of 781 steps (15%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu May  2 17:11:41 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,1.rds, meta/meth_pars/permscdd.vstresiduals.json, meta/run_pars/kang,nill200.json, scripts/apply_permscdd.R
+    output: results/kang,nill200,1,permscdd.vstresiduals,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,1,permscdd.vstresiduals,1,gx,cx,kx,sx.Rout
+    jobid: 158
+    reason: Missing output files: results/kang,nill200,1,permscdd.vstresiduals,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=1, mid=permscdd.vstresiduals, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+

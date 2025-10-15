@@ -1,0 +1,16 @@
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 4
+Rules claiming more threads will be scaled down.
+Job stats:
+job         count
+--------  -------
+all             1
+prep_sce        1
+prep_sim        1
+run_meth      780
+sim_data       30
+total         813
+
+CalledProcessError in file /Users/linkun/Downloads/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-simulations/Snakefile, line 23:
+Command 'set -euo pipefail;  /usr/local/R/R-4.0.0/bin/R CMD BATCH --no-restore --no-save scripts/sim_pars.R  'logs/sim_pars.Rout'' returned non-zero exit status 1.

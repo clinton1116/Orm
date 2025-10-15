@@ -1,0 +1,70 @@
+
+R version 4.3.3 (2024-02-29) -- "Angel Food Cake"
+Copyright (C) 2024 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin20 (64-bit)
+
+R是自由软件，不带任何担保。
+在某些条件下你可以将其自由散布。
+用'license()'或'licence()'来看散布的详细条件。
+
+R是个合作计划，有许多人为之做出了贡献.
+用'contributors()'来看合作者的详细情况
+用'citation()'会告诉你如何在出版物中正确地引用R或R程序包。
+
+用'demo()'来看一些示范程序，用'help()'来阅读在线帮助文件，或
+用'help.start()'通过HTML浏览器来看帮助文件。
+用'q()'退出R.
+
+$sim
+[1] "data/sim_data/kang,dv200,1.rds"
+
+$fun
+[1] "scripts/apply_pb.R"
+
+$wcs
+[1] "c=x,did=kang,g=x,i=1,j=1,k=x,mid=limma-trend.mean.basics,s=x,sid=dv200"
+
+$meth_pars
+[1] "meta/meth_pars/limma-trend.mean.basics.json"
+
+$run_pars
+[1] "meta/run_pars/kang,dv200.json"
+
+$res
+[1] "results/kang,dv200,1,limma-trend.mean.basics,1,gx,cx,kx,sx.rds"
+
+$c
+[1] "x"
+
+$did
+[1] "kang"
+
+$g
+[1] "x"
+
+$i
+[1] "1"
+
+$j
+[1] "1"
+
+$k
+[1] "x"
+
+$mid
+[1] "limma-trend.mean.basics"
+
+$s
+[1] "x"
+
+$sid
+[1] "dv200"
+
+> suppressMessages({
++     library(dplyr)
++     library(jsonlite)
++     library(purrr)
++     library(SingleCellExperiment)
++ })
+
+停止执行

@@ -1,0 +1,86 @@
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 4
+Rules claiming more threads will be scaled down.
+Job stats:
+job         count
+--------  -------
+all             1
+run_meth      780
+sim_data       28
+total         809
+
+Select jobs to execute...
+Execute 4 jobs...
+
+[Mon Apr 22 03:22:20 2024]
+localrule sim_data:
+    input: scripts/sim_data.R, meta/sim_pars/de200.json, data/raw_data/ref_kang.rds
+    output: data/sim_data/kang,de200,5.rds
+    log: logs/sim_data-kang,de200,5.Rout
+    jobid: 12
+    reason: Updated input files: scripts/sim_data.R
+    wildcards: did=kang, sid=de200, i=5
+    priority: 98
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Mon Apr 22 03:22:20 2024]
+localrule sim_data:
+    input: scripts/sim_data.R, meta/sim_pars/de200.json, data/raw_data/ref_kang.rds
+    output: data/sim_data/kang,de200,2.rds
+    log: logs/sim_data-kang,de200,2.Rout
+    jobid: 9
+    reason: Updated input files: scripts/sim_data.R
+    wildcards: did=kang, sid=de200, i=2
+    priority: 98
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Mon Apr 22 03:22:20 2024]
+localrule sim_data:
+    input: scripts/sim_data.R, meta/sim_pars/dv200.json, data/raw_data/ref_kang.rds
+    output: data/sim_data/kang,dv200,3.rds
+    log: logs/sim_data-kang,dv200,3.Rout
+    jobid: 30
+    reason: Missing output files: data/sim_data/kang,dv200,3.rds
+    wildcards: did=kang, sid=dv200, i=3
+    priority: 98
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Mon Apr 22 03:22:20 2024]
+localrule sim_data:
+    input: scripts/sim_data.R, meta/sim_pars/dm200.json, data/raw_data/ref_kang.rds
+    output: data/sim_data/kang,dm200,4.rds
+    log: logs/sim_data-kang,dm200,4.Rout
+    jobid: 21
+    reason: Updated input files: scripts/sim_data.R
+    wildcards: did=kang, sid=dm200, i=4
+    priority: 98
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Mon Apr 22 03:22:28 2024]
+Error in rule sim_data:
+    jobid: 30
+    input: scripts/sim_data.R, meta/sim_pars/dv200.json, data/raw_data/ref_kang.rds
+    output: data/sim_data/kang,dv200,3.rds
+    log: logs/sim_data-kang,dv200,3.Rout (check log file(s) for error details)
+    shell:
+        /usr/local/bin/R CMD BATCH --no-restore --no-save		"--args sce=data/raw_data/ref_kang.rds sim=data/sim_data/kang,dv200,3.rds		sim_pars=meta/sim_pars/dv200.json wcs=did=kang,i=3,sid=dv200"		scripts/sim_data.R logs/sim_data-kang,dv200,3.Rout
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Mon Apr 22 03:23:08 2024]
+Finished job 21.
+1 of 809 steps (0.1%) done
+[Mon Apr 22 03:23:08 2024]
+Finished job 9.
+2 of 809 steps (0.2%) done
+[Mon Apr 22 03:23:09 2024]
+Finished job 12.
+3 of 809 steps (0.4%) done
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2024-04-22T032219.893968.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.

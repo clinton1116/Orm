@@ -1,0 +1,67 @@
+
+R version 4.3.3 (2024-02-29) -- "Angel Food Cake"
+Copyright (C) 2024 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin20 (64-bit)
+
+R是自由软件，不带任何担保。
+在某些条件下你可以将其自由散布。
+用'license()'或'licence()'来看散布的详细条件。
+
+R是个合作计划，有许多人为之做出了贡献.
+用'contributors()'来看合作者的详细情况
+用'citation()'会告诉你如何在出版物中正确地引用R或R程序包。
+
+用'demo()'来看一些示范程序，用'help()'来阅读在线帮助文件，或
+用'help.start()'通过HTML浏览器来看帮助文件。
+用'q()'退出R.
+
+> config <- yaml::read_yaml("config.yaml")
+> 
+> de10 <- c(0.9, 0, 0.1, 0, 0, 0)
+> 
+> sim_pars <- list(
++     # null simulations
++    nill200 = list(nr = 5, p_dd = diag(6)[1, ], seed = 1, lfc = 1, nc = 18 * 200),
++     # pure simulations
++    de200 = list(nr = 5, p_dd = c(0.9, 0, 0.1, 0, 0, 0), seed = 2, lfc = 1, nc = 18 * 200),
++    dp200 = list(nr = 5, p_dd = c(0.9, 0, 0, 0.1, 0, 0), seed = 3, lfc = 1.5, nc = 18 * 200),
++    dm200 = list(nr = 5, p_dd = c(0.9, 0, 0, 0, 0.1, 0), seed = 4, lfc = 1.5, nc = 18 * 200),
++    db200 = list(nr = 5, p_dd = c(0.9, 0, 0, 0, 0, 0.1), seed = 5, lfc = 3, nc = 18 * 200),
++    dv200 = list(nr = 5, p_dd = c(0.9, 0, 0, 0, 0, 0), seed = 6, lfc = 3, nc = 18 * 200, p_dv = 0.1)
++ )
+> 
+> def_pars <- list(nr = 1, nk = 3, ns = 3, 
++                  lfc = 2, ng = 4e3, nc = function(nk, ns) 4*nk*ns*200, 
++ 		p_dd = de10, probs = NULL, seed = 1, p_dv = 0)
+> 
+> sim_pars <- lapply(sim_pars, function(u) {
++     v <- !names(def_pars) %in% names(u)
++     u[names(def_pars)[v]] <- def_pars[v]
++     if (is.function(u$nc))
++         u$nc <- u$nc(u$nk, u$ns)
++     return(u)
++ })
+> 
+> sim_ids <- names(sim_pars)
+> write(jsonlite::toJSON(sim_ids), config$sids)
+> 
+> # write parameters to .json (only if something changed!)
+> 
+> fns <- paste0(sim_ids, ".json")
+> fns <- paste0(config$sim_pars, fns)
+> names(fns) <- sim_ids
+> 
+> for (id in sim_ids) {
++     new <- sim_pars[[id]]
++     if (file.exists(fns[id])) {
++         old <- jsonlite::fromJSON(fns[id])
++         if (!isTRUE(all.equal(old, new, tolerance = 1e-3)))
++             write(jsonlite::toJSON(new, null = "null"), fns[id])
++     } else {
++         write(jsonlite::toJSON(new, null = "null"), fns[id])
++     }
++ }
+> 
+> proc.time()
+ 用户  系统  流逝 
+0.119 0.017 0.179 

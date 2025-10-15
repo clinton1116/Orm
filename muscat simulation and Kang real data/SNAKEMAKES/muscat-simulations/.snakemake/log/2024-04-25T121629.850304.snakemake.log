@@ -1,0 +1,100 @@
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 5
+Rules claiming more threads will be scaled down.
+Job stats:
+job         count
+--------  -------
+all             1
+run_meth      774
+total         775
+
+Select jobs to execute...
+Execute 5 jobs...
+
+[Thu Apr 25 12:16:31 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,de200,1.rds, meta/meth_pars/MM-vst.json, meta/run_pars/kang,de200.json, scripts/apply_mm.R
+    output: results/kang,de200,1,MM-vst,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,de200,1,MM-vst,1,gx,cx,kx,sx.Rout
+    jobid: 248
+    reason: Missing output files: results/kang,de200,1,MM-vst,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=de200, i=1, mid=MM-vst, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Thu Apr 25 12:16:31 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,dp200.json, scripts/apply_scdd.R
+    output: results/kang,dp200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,scDD.basics,1,gx,cx,kx,sx.Rout
+    jobid: 384
+    reason: Missing output files: results/kang,dp200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=2, mid=scDD.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Thu Apr 25 12:16:31 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,5.rds, meta/meth_pars/scDD.cpm.json, meta/run_pars/kang,dv200.json, scripts/apply_scdd.R
+    output: results/kang,dv200,5,scDD.cpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,5,scDD.cpm,1,gx,cx,kx,sx.Rout
+    jobid: 782
+    reason: Missing output files: results/kang,dv200,5,scDD.cpm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=5, mid=scDD.cpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Thu Apr 25 12:16:31 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,3.rds, meta/meth_pars/distinct.cpm3.json, meta/run_pars/kang,dp200.json, scripts/apply_distinct.R
+    output: results/kang,dp200,3,distinct.cpm3,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,3,distinct.cpm3,1,gx,cx,kx,sx.Rout
+    jobid: 350
+    reason: Missing output files: results/kang,dp200,3,distinct.cpm3,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=3, mid=distinct.cpm3, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Thu Apr 25 12:16:31 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dv200,1.rds, meta/meth_pars/edgeR.sum.counts.json, meta/run_pars/kang,dv200.json, scripts/apply_pb.R
+    output: results/kang,dv200,1,edgeR.sum.counts,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dv200,1,edgeR.sum.counts,1,gx,cx,kx,sx.Rout
+    jobid: 693
+    reason: Missing output files: results/kang,dv200,1,edgeR.sum.counts,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dv200, i=1, mid=edgeR.sum.counts, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Thu Apr 25 12:16:48 2024]
+Error in rule run_meth:
+    jobid: 384
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,2.rds, meta/meth_pars/scDD.basics.json, meta/run_pars/kang,dp200.json, scripts/apply_scdd.R
+    output: results/kang,dp200,2,scDD.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,2,scDD.basics,1,gx,cx,kx,sx.Rout (check log file(s) for error details)
+    shell:
+        /usr/local/bin/R CMD BATCH --no-restore --no-save		"--args sim=data/sim_data/kang,dp200,2.rds fun=scripts/apply_scdd.R wcs=c=x,did=kang,g=x,i=2,j=1,k=x,mid=scDD.basics,s=x,sid=dp200		meth_pars=meta/meth_pars/scDD.basics.json run_pars=meta/run_pars/kang,dp200.json res=results/kang,dp200,2,scDD.basics,1,gx,cx,kx,sx.rds"		scripts/run_meth.R logs/run_meth-kang,dp200,2,scDD.basics,1,gx,cx,kx,sx.Rout
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Thu Apr 25 12:16:53 2024]
+Finished job 693.
+1 of 775 steps (0.1%) done
+[Thu Apr 25 12:16:58 2024]
+Finished job 782.
+2 of 775 steps (0.3%) done
+[Thu Apr 25 12:17:20 2024]
+Finished job 248.
+3 of 775 steps (0.4%) done
+[Thu Apr 25 12:17:54 2024]
+Finished job 350.
+4 of 775 steps (1%) done
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2024-04-25T121629.850304.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.

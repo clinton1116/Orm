@@ -1,9 +1,29 @@
-# 排除所有
-*
-
-# 允许扫描目录
-!*/
-
-# 只保留.R文件
+# 保留的文件类型
 !*.R
+!*.Rmd
+!*.yaml
+!*.yml
+!Snakefile
+!*.csv
+!*.json
 !.gitignore
+!README.md
+
+# 排除大文件/结果文件
+*.html
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.rds
+*.rda
+*.RData
+.Rhistory
+.Rproj.user/
+.DS_Store
+
+# 排除特定结果文件夹（根据需要调整）
+results/
+output/
+figures/
+plots/

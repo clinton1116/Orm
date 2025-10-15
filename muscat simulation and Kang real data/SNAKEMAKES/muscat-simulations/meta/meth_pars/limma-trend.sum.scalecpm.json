@@ -1,0 +1,1 @@
+{"assay":["cpm"],"fun":["sum"],"scale":[true],"method":["limma-trend"],"treat":[false],"id":["limma-trend.sum.scalecpm"]}

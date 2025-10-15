@@ -1,0 +1,7 @@
+Building DAG of jobs...
+MissingInputException in rule prep_sce in file /Users/linkun/Downloads/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-simulations/Snakefile, line 60:
+Missing input files for rule prep_sce:
+    output: data/raw_data/sce_kang.rds
+    wildcards: did=kang
+    affected files:
+        data/raw_data/sce0_kang.rds

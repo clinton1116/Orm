@@ -1,0 +1,3 @@
+load("/Users/linkun/Downloads/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-simulations/data/sim_data/kang,db200,1.rds")
+load("/Users/linkun/Downloads/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-simulations/data/sim_data/kang,dm200,3.rds")
+load("/Users/linkun/Downloads/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-simulations/data/sim_data/kang,dv200,2.rds")

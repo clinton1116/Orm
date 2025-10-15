@@ -1,0 +1,1 @@
+{"assay":["logcounts"],"fun":["mean"],"scale":[false],"method":["limma-trend"],"treat":[false],"id":["limma-trend.mean.logcounts"]}

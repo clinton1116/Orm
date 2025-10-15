@@ -1,0 +1,6 @@
+load("/Users/linkun/Downloads/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-batch-simulations/data/raw_data/sce0_kang.rds")
+load("/Users/linkun/Downloads/distinct_manuscript-main/muscat simulation and Kang real data/muscat modified package to simulate batch effects/muscat.batch/data/sce.rda")
+load("/Users/linkun/Downloads/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-batch-simulations/data/raw_data/sce0_kang.rds")
+load("/Users/linkun/Downloads/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-batch-simulations/data/raw_data/sce0_kang.rds")
+load("/Users/linkun/Downloads/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-batch-simulations/data/raw_data/sce0_kang.rds")
+load("/Users/linkun/Downloads/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-Kang-real-data/data/raw_data/sce0_kang.rds")

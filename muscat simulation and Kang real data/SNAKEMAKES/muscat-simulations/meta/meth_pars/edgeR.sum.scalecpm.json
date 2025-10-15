@@ -1,0 +1,1 @@
+{"assay":["cpm"],"fun":["sum"],"scale":[true],"method":["edgeR"],"treat":[false],"id":["edgeR.sum.scalecpm"]}

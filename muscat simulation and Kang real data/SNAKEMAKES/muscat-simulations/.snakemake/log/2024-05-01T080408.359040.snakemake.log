@@ -1,0 +1,85 @@
+Building DAG of jobs...
+Using shell: /bin/bash
+Provided cores: 4
+Rules claiming more threads will be scaled down.
+Job stats:
+job         count
+--------  -------
+all             1
+run_meth      780
+total         781
+
+Select jobs to execute...
+Execute 4 jobs...
+
+[Wed May  1 08:04:09 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,nill200,1.rds, meta/meth_pars/limma-trend.mean.basics.json, meta/run_pars/kang,nill200.json, scripts/apply_pb.R
+    output: results/kang,nill200,1,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,nill200,1,limma-trend.mean.basics,1,gx,cx,kx,sx.Rout
+    jobid: 53
+    reason: Missing output files: results/kang,nill200,1,limma-trend.mean.basics,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=nill200, i=1, mid=limma-trend.mean.basics, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Wed May  1 08:04:09 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,db200,3.rds, meta/meth_pars/scDD.vstresiduals.json, meta/run_pars/kang,db200.json, scripts/apply_scdd.R
+    output: results/kang,db200,3,scDD.vstresiduals,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,db200,3,scDD.vstresiduals,1,gx,cx,kx,sx.Rout
+    jobid: 660
+    reason: Missing output files: results/kang,db200,3,scDD.vstresiduals,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=db200, i=3, mid=scDD.vstresiduals, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Wed May  1 08:04:09 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,2.rds, meta/meth_pars/edgeR.sum.scalecpm.json, meta/run_pars/kang,dm200.json, scripts/apply_pb.R
+    output: results/kang,dm200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.Rout
+    jobid: 439
+    reason: Updated input files: scripts/run_meth.R
+    wildcards: did=kang, sid=dm200, i=2, mid=edgeR.sum.scalecpm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+
+[Wed May  1 08:04:09 2024]
+localrule run_meth:
+    input: scripts/run_meth.R, data/sim_data/kang,dp200,3.rds, meta/meth_pars/permscdd.linnorm.json, meta/run_pars/kang,dp200.json, scripts/apply_permscdd.R
+    output: results/kang,dp200,3,permscdd.linnorm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dp200,3,permscdd.linnorm,1,gx,cx,kx,sx.Rout
+    jobid: 415
+    reason: Missing output files: results/kang,dp200,3,permscdd.linnorm,1,gx,cx,kx,sx.rds
+    wildcards: did=kang, sid=dp200, i=3, mid=permscdd.linnorm, j=1, g=x, c=x, k=x, s=x
+    priority: 97
+    resources: tmpdir=/var/folders/80/cb8l1plx15195k3qmhfrj5400000gn/T
+
+[Wed May  1 08:04:23 2024]
+Error in rule run_meth:
+    jobid: 439
+    input: scripts/run_meth.R, data/sim_data/kang,dm200,2.rds, meta/meth_pars/edgeR.sum.scalecpm.json, meta/run_pars/kang,dm200.json, scripts/apply_pb.R
+    output: results/kang,dm200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds
+    log: logs/run_meth-kang,dm200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.Rout (check log file(s) for error details)
+    shell:
+        /usr/local/bin/R CMD BATCH --no-restore --no-save		"--args sim=data/sim_data/kang,dm200,2.rds fun=scripts/apply_pb.R wcs=c=x,did=kang,g=x,i=2,j=1,k=x,mid=edgeR.sum.scalecpm,s=x,sid=dm200		meth_pars=meta/meth_pars/edgeR.sum.scalecpm.json run_pars=meta/run_pars/kang,dm200.json res=results/kang,dm200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.rds"		scripts/run_meth.R logs/run_meth-kang,dm200,2,edgeR.sum.scalecpm,1,gx,cx,kx,sx.Rout
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Wed May  1 08:04:23 2024]
+Finished job 415.
+1 of 781 steps (0.1%) done
+[Wed May  1 08:04:23 2024]
+Finished job 660.
+2 of 781 steps (0.3%) done
+[Wed May  1 08:04:24 2024]
+Finished job 53.
+3 of 781 steps (0.4%) done
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2024-05-01T080408.359040.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.

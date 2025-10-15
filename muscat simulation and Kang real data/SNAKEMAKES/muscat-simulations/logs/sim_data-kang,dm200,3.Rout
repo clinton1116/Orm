@@ -1,0 +1,131 @@
+
+R version 4.3.3 (2024-02-29) -- "Angel Food Cake"
+Copyright (C) 2024 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin20 (64-bit)
+
+R是自由软件，不带任何担保。
+在某些条件下你可以将其自由散布。
+用'license()'或'licence()'来看散布的详细条件。
+
+R是个合作计划，有许多人为之做出了贡献.
+用'contributors()'来看合作者的详细情况
+用'citation()'会告诉你如何在出版物中正确地引用R或R程序包。
+
+用'demo()'来看一些示范程序，用'help()'来阅读在线帮助文件，或
+用'help.start()'通过HTML浏览器来看帮助文件。
+用'q()'退出R.
+
+$sce
+[1] "data/raw_data/ref_kang.rds"
+
+$sim
+[1] "data/sim_data/kang,dm200,3.rds"
+
+$sim_pars
+[1] "meta/sim_pars/dm200.json"
+
+$wcs
+[1] "did=kang,i=3,sid=dm200"
+
+$did
+[1] "kang"
+
+$i
+[1] "3"
+
+$sid
+[1] "dm200"
+
+> suppressMessages({
++   library(dplyr)
++   library(jsonlite)
++   library(muscat)
++   library(scater)
++   library(sctransform)
++   library(SingleCellExperiment) 
++ })
+Warning message:
+In checkDepPackageVersion(dep_pkg = "TMB") :
+  Package version inconsistency detected.
+glmmTMB was built with TMB version 1.9.10
+Current TMB version is 1.9.11
+Please re-install glmmTMB from source or restore original ‘TMB’ package (see '?reinstalling' for more information)
+> 
+> # load data & simulation parameters
+> sce <- readRDS(args$sce)
+> sim_pars <- fromJSON(args$sim_pars)
+> set.seed(sim_pars$seed + as.numeric(wcs$i))
+> 
+> if(sim_pars$p_dv > 0){
++   library(purrr)
++   source("scripts/sim_DV.R")
++   
++   sim <- simData_DV(sce,
++                     paired = TRUE, lfc = as.numeric(sim_pars$lfc),
++                     ng = nrow(sce), nc = sim_pars$nc,
++                     force = TRUE,
++                     ns = sim_pars$ns, nk = sim_pars$nk,
++                     p_dd = sim_pars$p_dd, probs = sim_pars$probs, p_DV = sim_pars$p_dv)
++ }else{
++   sim <- simData(sce, 
++                  paired = TRUE, lfc = as.numeric(sim_pars$lfc),
++                  ng = nrow(sce), nc = sim_pars$nc,
++                  force = TRUE,
++                  ns = sim_pars$ns, nk = sim_pars$nk,
++                  p_dd = sim_pars$p_dd, probs = sim_pars$probs)
++ }
+> 
+> sim <- sim[rowSums(counts(sim) > 0) >= 10, ]
+> sim <- sim[sample(nrow(sim), min(nrow(sim), sim_pars$ng)), ]
+> 
+> gi <- metadata(sim)$gene_info 
+> gi <- dplyr::filter(gi, gene %in% rownames(sim))
+> metadata(sim)$gene_info <- gi
+> 
+> sim <- computeLibraryFactors(sim)
+> sim <- logNormCounts(sim)
+> assays(sim)$cpm <- calculateCPM(sim)
+> 
+> assays(sim)$log2_cpm = log2(assays(sim)$cpm + 1)
+> 
+> assays(sim)$vstresiduals <- suppressWarnings(
++   vst(counts(sim), show_progress = FALSE)$y)
+Calculating cell attributes from input UMI matrix: log_umi
+Variance stabilizing transformation of count matrix of size 4000 by 3600
+Model formula is y ~ log_umi
+Get Negative Binomial regression parameters per gene
+Using 2000 genes, 3600 cells
+Found 12 outliers - those will be ignored in fitting/regularization step
+
+Second step: Get residuals using fitted parameters for 4000 genes
+Calculating gene attributes
+Wall clock passed: Time difference of 14.22655 secs
+> 
+> if(FALSE){
++   # basics:
++   library(BASiCS)
++   
++   sim$BatchInfo = sim$sample_id
++   
++   Chain <- BASiCS_MCMC(sim, WithSpikes = FALSE, Regression = FALSE,
++                        N = 10^3,
++                        Thin = 10,
++                        Burn = 500)
++   
++   assays(sim)$basics <- BASiCS_DenoisedCounts(sim, Chain)
++ }
+> 
+> # add Linnorm normalized data:
+> library(Linnorm)
+Registered S3 method overwritten by 'gdata':
+  method         from  
+  reorder.factor gplots
+> Linnorm_data <- Linnorm.Norm( assays(sim)$counts )
+Please note that this funciton can only work on raw pre-Linnorm transformed data.
+> assays(sim)$linnorm = Linnorm_data
+> 
+> saveRDS(sim, args$sim)
+> 
+> proc.time()
+  用户   系统   流逝 
+43.728  3.100 48.829 
