@@ -1,0 +1,1 @@
+{"assay":["counts"],"fun":["sum"],"scale":[false],"method":["limma-voom"],"treat":[false],"id":["limma-voom.sum.counts"]}

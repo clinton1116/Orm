@@ -1,0 +1,201 @@
+library(tidyverse)
+library(pROC)
+library(gridExtra)
+
+# 【本地路径】设置输出路径
+output_pdf <- "/Users/linkun/Single-Cell_Projects/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-batch-simulations/plot_result/ROC_curves_all_methods_BATCH.pdf"
+
+# 【本地路径】读取方法ID映射
+meth_info <- read.csv("/Users/linkun/Single-Cell_Projects/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-batch-simulations/meta/meth_ids.csv", stringsAsFactors = FALSE)
+
+# 创建输出目录
+output_dir <- dirname(output_pdf)
+if(!dir.exists(output_dir)){
+  dir.create(output_dir, recursive = TRUE)
+}
+
+# 排除permscdd方法（如果有的话）
+if("type" %in% colnames(meth_info)){
+  meth_info <- meth_info %>% filter(type != "permscdd")
+}
+
+cat("总方法数:", nrow(meth_info), "\n")
+
+# 【本地路径】结果文件夹
+results_dir <- "/Users/linkun/Single-Cell_Projects/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-batch-simulations/results"
+
+# 定义差异类型
+diff_types <- c("db", "de", "dm", "dp", "dv")
+
+# 存储所有子图
+plot_list <- list()
+
+# 对每种差异类型生成ROC曲线
+for (diff_type in diff_types) {
+  
+  cat(sprintf("\n===== 处理差异类型: %s =====\n", diff_type))
+  auc_data <- data.frame()
+  
+  # 遍历所有方法
+  for (i in 1:nrow(meth_info)) {
+    method_id <- meth_info$id[i]
+    method_name <- method_id
+    
+    valid_reps <- 0
+    
+    # 读取5次循环的数据
+    for (rep in 1:5) {
+      file_path <- sprintf("%s/kang,%s200,%d,%s,1,gx,cx,kx,sx.rds", 
+                           results_dir, diff_type, rep, method_id)
+      
+      if (file.exists(file_path)) {
+        data <- tryCatch({
+          readRDS(file_path)
+        }, error = function(e) {
+          return(NULL)
+        })
+        
+        if(!is.null(data)){
+          tbl <- data$tbl
+          
+          # 提取p_adj.loc和is_de
+          if ("p_adj.loc" %in% names(tbl) && "is_de" %in% names(tbl)) {
+            # 去除NA值
+            valid_idx <- !is.na(tbl$p_adj.loc) & !is.na(tbl$is_de)
+            
+            if (sum(valid_idx) > 10) {
+              # 计算ROC和AUC
+              roc_obj <- tryCatch({
+                roc(tbl$is_de[valid_idx], 
+                    1 - tbl$p_adj.loc[valid_idx], 
+                    quiet = TRUE)
+              }, error = function(e) NULL)
+              
+              if(!is.null(roc_obj)){
+                auc_val <- auc(roc_obj)
+                
+                auc_data <- rbind(auc_data, data.frame(
+                  method = method_name,
+                  rep = rep,
+                  auc = as.numeric(auc_val),
+                  sensitivity = I(list(roc_obj$sensitivities)),
+                  specificity = I(list(roc_obj$specificities))
+                ))
+                
+                valid_reps <- valid_reps + 1
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    if(valid_reps > 0){
+      cat(sprintf("  %s: %d个有效重复\n", method_id, valid_reps))
+    }
+  }
+  
+  # 筛选每个基础方法中AUC最高的归一化
+  if (nrow(auc_data) > 0) {
+    cat(sprintf("\n=== %s - 共找到方法数: %d ===\n", diff_type, length(unique(auc_data$method))))
+    
+    # 1. 计算每个method的平均AUC
+    method_auc_summary <- auc_data %>%
+      group_by(method) %>%
+      summarise(mean_auc = mean(auc), .groups = 'drop')
+    
+    # 2. 提取基础方法名
+    method_auc_summary <- method_auc_summary %>%
+      mutate(
+        base_method = sapply(strsplit(method, "\\."), function(parts) {
+          if (length(parts) >= 3) {
+            # edgeR.mean.basics -> edgeR.mean
+            paste(parts[1:2], collapse = ".")
+          } else if (length(parts) == 2) {
+            # distinct.cpm1 -> distinct
+            parts[1]
+          } else {
+            # MM-nbinom -> MM-nbinom
+            parts[1]
+          }
+        })
+      )
+    
+    # 3. 每个base_method只保留AUC最高的
+    method_auc_summary <- method_auc_summary %>%
+      group_by(base_method) %>%
+      slice_max(mean_auc, n = 1, with_ties = FALSE) %>%
+      ungroup()
+    
+    cat(sprintf("筛选后方法数: %d\n", nrow(method_auc_summary)))
+    print(method_auc_summary %>% select(base_method, method, mean_auc) %>% arrange(base_method))
+    
+    # 4. 筛选出要画图的method
+    selected_methods <- method_auc_summary$method
+    auc_data_filtered <- auc_data %>% filter(method %in% selected_methods)
+    
+    # 计算每个方法的平均ROC曲线
+    plot_data <- data.frame()
+    
+    for (method in unique(auc_data_filtered$method)) {
+      method_data <- auc_data_filtered %>% filter(method == !!method)
+      mean_auc <- mean(method_data$auc)
+      
+      # 对所有重复的TPR进行平均
+      all_fpr <- seq(0, 1, length.out = 100)
+      tpr_matrix <- matrix(NA, nrow = length(all_fpr), ncol = nrow(method_data))
+      
+      for (j in 1:nrow(method_data)) {
+        fpr <- 1 - method_data$specificity[[j]]
+        tpr <- method_data$sensitivity[[j]]
+        tpr_matrix[, j] <- approx(fpr, tpr, xout = all_fpr, rule = 2)$y
+      }
+      
+      mean_tpr <- rowMeans(tpr_matrix, na.rm = TRUE)
+      
+      plot_data <- rbind(plot_data, data.frame(
+        fpr = all_fpr,
+        tpr = mean_tpr,
+        method = method,
+        auc = mean_auc
+      ))
+    }
+    
+    # 添加AUC到图例标签
+    plot_data <- plot_data %>%
+      mutate(method_label = sprintf("%s (AUC=%.3f)", method, auc))
+    
+    # 绘制ROC曲线
+    p <- ggplot(plot_data, aes(x = fpr, y = tpr, color = method_label)) +
+      geom_line(linewidth = 0.7) +
+      geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "gray50") +
+      labs(title = paste0("ROC - ", toupper(diff_type), "200 (Batch)"),
+           x = "False Positive Rate",
+           y = "True Positive Rate",
+           color = "Method") +
+      theme_bw() +
+      theme(legend.position = "right",
+            legend.text = element_text(size = 6),
+            legend.title = element_text(size = 8),
+            legend.key.size = unit(0.4, "cm"),
+            plot.title = element_text(hjust = 0.5, face = "bold", size = 12)) +
+      guides(color = guide_legend(ncol = 1))
+    
+    plot_list[[diff_type]] <- p
+  } else {
+    cat(sprintf("警告: %s 没有有效数据\n", diff_type))
+  }
+}
+
+# 保存所有子图到一个PDF
+if(length(plot_list) > 0){
+  pdf(output_pdf, width = 24, height = 15)
+  grid.arrange(grobs = plot_list, ncol = 3, nrow = 2)
+  dev.off()
+  
+  cat("\n====================\n")
+  cat("ROC curves saved to:", output_pdf, "\n")
+  cat("====================\n")
+} else {
+  cat("\n错误：没有生成任何图形\n")
+}
