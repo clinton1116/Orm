@@ -16,7 +16,10 @@ source("/Users/linkun/Single-Cell_Projects/distinct_manuscript-main/muscat simul
 methods = all_methods_plot
 methods_names = methods_names_plot
 colours = all_colours_plot
-methods[1:5] = paste0(methods[1:5], "1")
+distinct_idx <- grep(",distinct\\.", methods)
+if (length(distinct_idx) > 0) {
+  methods[distinct_idx] <- paste0(methods[distinct_idx], "1")
+}
 
 cat("方法数量:", length(methods), "\n")
 cat("方法名数量:", length(methods_names), "\n")

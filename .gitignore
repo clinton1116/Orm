@@ -10,6 +10,10 @@
 !README.md
 
 # 排除大文件/结果文件
+main.tex
+references.bib
+*.tex
+*.bib
 *.html
 *.pdf
 *.png
@@ -27,3 +31,7 @@ results/
 output/
 figures/
 plots/
+simdata/
+muscat simulation and Kang real data/SNAKEMAKES/muscat-simulations/data/
+muscat simulation and Kang real data/SNAKEMAKES/muscat-simulations/results/
+muscat simulation and Kang real data/plots muscat simulation/plot_result/

@@ -68,33 +68,22 @@ MY_plot_cdf = function (x, name_assays_expression = "logcounts", name_cluster = 
   DF = data.frame(x = counts[sel_gene, sel_cluster], 
                   group = group_ids[sel_cluster])
 
-  # Calculate density of data (stat_ecdf plots too many points!)
-  dens = split(DF, DF$group) %>% 
-    purrr::map_df(function(d) {
-      dens = density(d$x, adjust=0.01, from=min(DF$x), # - 0.05*diff(range(DF$x)), 
-                     to=max(DF$x))# + 0.05*diff(range(DF$x)))
-      data.frame(x=dens$x, y=dens$y, cd=cumsum(dens$y)/sum(dens$y), group=d$group[1])
-    })
-  
-  gg = ggplot(dens, aes(x=cd, group=group, colour=group, fill = group))
-  
-  # CDF plot:
-  gg + 
-    geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") + 
-    geom_hline(yintercept = 1, linetype = "dashed", color = "grey50") + 
-    # 【修改1：添加50%参考线】
-    geom_hline(yintercept = 0.5, linetype = "dotted", color = "grey70", alpha = 0.5) +
-    geom_line(data=dens, aes(x, cd, colour=group), size = size) +
-    # 【修改2：更换配色】
-    scale_color_manual(values = c("#E64B35", "#4DBBD5")) +
-    scale_fill_manual(values = c("#E64B35", "#4DBBD5")) +
-    theme_bw() + 
-    theme(panel.grid = element_blank(),
-          # 【修改3：调整样式】
-          legend.position = "bottom",
-          legend.title = element_text(face = "bold", size = 10),
-          panel.border = element_rect(color = "black", size = 1)) + 
+  # 使用经验分布函数绘制 CDF，避免额外平滑假设
+  ggplot(DF, aes(x = x, colour = group)) +
+    stat_ecdf(size = size) +
+    geom_hline(yintercept = c(0, 0.5, 1),
+               linetype = c("dashed", "dotted", "dashed"),
+               colour = c("grey60", "grey75", "grey60"),
+               linewidth = 0.4) +
+    scale_color_manual(values = c("#1b9e77", "#d95f02")) +
+    theme_minimal(base_size = 10) +
+    theme(
+      panel.grid.minor = element_blank(),
+      legend.position = "top",
+      legend.title = element_text(face = "bold", size = 9),
+      plot.title = element_text(face = "bold", hjust = 0.5)
+    ) +
     labs(title = paste(cluster, "-", gene),
-         x = name_assays_expression, 
-         y = "CDF")
+         x = name_assays_expression,
+         y = "Empirical CDF")
 }

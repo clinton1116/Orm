@@ -1,7 +1,29 @@
 rm(list = ls())
-setwd("/project2/kellystr_1320/Kun/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-simulations")
 
 library(ggplot2)
+
+get_script_dir <- function() {
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  file_arg <- "--file="
+  script_path <- sub(file_arg, "", cmd_args[startsWith(cmd_args, file_arg)])
+  if (length(script_path) > 0) {
+    return(dirname(normalizePath(script_path)))
+  }
+  if (length(sys.frames()) > 0 && !is.null(sys.frames()[[1]]$ofile)) {
+    return(dirname(normalizePath(sys.frames()[[1]]$ofile)))
+  }
+  getwd()
+}
+
+script_dir <- get_script_dir()
+project_dir <- normalizePath(file.path(script_dir, ".."), mustWork = TRUE)
+snakemake_dir <- file.path(project_dir, "SNAKEMAKES", "muscat-simulations")
+results_dir <- file.path(snakemake_dir, "results")
+plot1_result_dir <- file.path(script_dir, "plot1_result")
+if (!dir.exists(plot1_result_dir)) dir.create(plot1_result_dir, recursive = TRUE)
+output_csv_dir <- file.path(plot1_result_dir, "data")
+if (!dir.exists(output_csv_dir)) dir.create(output_csv_dir, recursive = TRUE)
+
 pairing = "paired" 
 local = 1 # locally, globally adjusted p-values, 3 overall with filtered
 min_sim_mean = 0.2
@@ -9,22 +31,23 @@ n_cells = 200
 n_rep = 5
 
 # 加载结果文件列表
-res_names = list.files("/project2/kellystr_1320/Kun/distinct_manuscript-main/muscat simulation and Kang real data/SNAKEMAKES/muscat-simulations/results/", 
-                       full.names=TRUE)
+res_names = list.files(results_dir, full.names=TRUE)
 
 # 验证文件存在
 cat("找到", length(res_names), "个结果文件\n")
 
 # 加载方法配置
-source("/project2/kellystr_1320/Kun/distinct_manuscript-main/muscat simulation and Kang real data/plots muscat simulation/all_methods.R")
+source(file.path(script_dir, "all_methods.R"))
 
-# 使用过滤后的版本（不含permscdd）
 methods = all_methods_plot
 methods_names = methods_names_plot
 colours = all_colours_plot
 
 # 修改distinct方法名（加3）
-methods[1:5] = paste0(methods[1:5], "3")
+distinct_idx <- grep(",distinct\\.", methods)
+if (length(distinct_idx) > 0) {
+  methods[distinct_idx] <- paste0(methods[distinct_idx], "3")
+}
 
 # 确保颜色数量正确
 cat("方法数量:", length(methods), "\n")
@@ -85,7 +108,12 @@ for(i in seq_along(types)){
       }
       
       # 读取文件
-      x = readRDS(res_names[sel_method][sel_type])$tbl
+      x_obj <- readRDS(res_names[sel_method][sel_type])
+      x <- x_obj$tbl
+      if(!is.data.frame(x) || !"is_de" %in% colnames(x)) {
+        warning(paste("结果文件缺少数据框或is_de列:", res_names[sel_method][sel_type]))
+        next
+      }
       
       x = x[order(x$is_de, decreasing = TRUE),]
       
@@ -108,6 +136,10 @@ for(i in seq_along(types)){
       
       valid_reps = valid_reps + 1
       RES[[j]][[valid_reps]] = data.frame(
+        combo_id = paste(rep, x$cluster_id, x$gene, sep = "__"),
+        gene = x$gene,
+        cluster_id = x$cluster_id,
+        replicate = rep,
         p_val = x$p_val, 
         p_adj.loc = x$p_adj.loc,
         p_adj.glb = x$p_adj.glb,
@@ -136,6 +168,16 @@ for(i in seq_along(types)){
     cat("条件", types[i], "无有效数据，跳过\n")
     next
   }
+  
+  common_ids <- Reduce(intersect, lapply(res, function(df) df$combo_id))
+  if(length(common_ids) == 0){
+    cat("条件", types[i], "缺少共享的基因-簇组合，跳过\n")
+    next
+  }
+  res <- lapply(res, function(df){
+    df <- df[df$combo_id %in% common_ids, , drop = FALSE]
+    df[match(common_ids, df$combo_id), , drop = FALSE]
+  })
   
   # 提取p值
   p_val = sapply(res, function(x){
@@ -218,13 +260,13 @@ for(i in seq_along(types)){
                  limits = c(0, 0.2)) +
     theme(strip.background = element_blank(),
           strip.text = element_blank(),
-          axis.text.x = element_text(angle = 45, hjust=0.5, size = rel(3)),
-          axis.text.y = element_text(size=rel(3)),
-          axis.title.y = element_text(size=rel(3)),
-          axis.title.x = element_text(size=rel(3)),
-          legend.title = element_text(size=rel(2)),
-          legend.text = element_text(size=rel(3)),
-          legend.key.width = unit(2, "cm"),
+          axis.text.x = element_text(angle = 45, hjust=0.5, size = rel(2.3)),
+          axis.text.y = element_text(size=rel(2.3)),
+          axis.title.y = element_text(size=rel(2.3)),
+          axis.title.x = element_text(size=rel(2.3)),
+          legend.title = element_text(size=rel(1.6)),
+          legend.text = element_text(size=rel(1.4)),
+          legend.key.width = unit(1.2, "cm"),
           aspect.ratio = 1, 
           legend.position = "bottom",
           legend.box = "vertical", 
@@ -254,7 +296,7 @@ if(length(gg_fdr) > 0 && !is.null(gg_fdr[[1]])){
   cat("方法数量:", length(methods_names), "\n")
   cat("颜色数量:", length(colours), "\n")
   cat("形状数量:", length(sel_shape), "\n")
-  
+  MM−dream2 MM−nbinom MM−vst
   # 创建图例，确保使用正确数量的元素
   n_methods = length(methods_names)
   colours_for_legend = colours[1:min(n_methods, length(colours))]
@@ -266,15 +308,17 @@ if(length(gg_fdr) > 0 && !is.null(gg_fdr[[1]])){
         guides(colour = guide_legend(ncol = 2, byrow = FALSE,
                                      override.aes = list(
                                        shape = shapes_for_legend,
-                                       fill = colours_for_legend))) +
-        theme(legend.key.height = unit(2.25, "line"))
+                                       fill = colours_for_legend,
+                                       size = 4))) +
+        theme(legend.key.height = unit(1.6, "line"),
+              legend.key.width = unit(1.0, "line"))
     )
   }, error = function(e) {
     cat("创建图例时出错，使用简化版本\n")
     ggpubr::get_legend(
       gg_fdr[[1]] +
         guides(colour = guide_legend(ncol = 2, byrow = FALSE)) +
-        theme(legend.key.height = unit(2.25, "line"))
+        theme(legend.key.height = unit(1.6, "line"))
     )
   })
   
@@ -350,14 +394,14 @@ if(length(gg_fdr) > 0 && !is.null(gg_fdr[[1]])){
       filename = paste0("FDR-by-type-", pairing, "-noperm.pdf"),
       plot = AA,
       device = "pdf",
-      path = "/project2/kellystr_1320/Kun/distinct_manuscript-main/muscat simulation and Kang real data/plots muscat simulation/plot1_result",
+      path = plot1_result_dir,
       width = 15,
       height = 30,
       units = "in",
       dpi = 300,
       limitsize = TRUE
     )
-    cat("\n图形已保存到 plot_result/FDR-by-type-", pairing, "-noperm.pdf\n")
+    cat("\n图形已保存到 ", file.path(plot1_result_dir, paste0("FDR-by-type-", pairing, "-noperm.pdf")), "\n", sep = "")
   }, error = function(e) {
     cat("保存PDF时出错:", e$message, "\n")
     cat("尝试保存为PNG...\n")
@@ -365,13 +409,15 @@ if(length(gg_fdr) > 0 && !is.null(gg_fdr[[1]])){
       filename = paste0("FDR-by-type-", pairing, "-noperm.png"),
       plot = AA,
       device = "png",
-      path = "/project2/kellystr_1320/Kun/distinct_manuscript-main/muscat simulation and Kang real data/plots muscat simulation/plot1_result",
+      path = plot1_result_dir,
       width = 15,
       height = 30,
       units = "in",
       dpi = 150
     )
-    cat("\n图形已保存为PNG格式\n")
+    cat("\n图形已保存为PNG格式 (",
+        file.path(plot1_result_dir, paste0("FDR-by-type-", pairing, "-noperm.png")),
+        ")\n", sep = "")
   })
   
 } else {

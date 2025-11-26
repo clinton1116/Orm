@@ -1,0 +1,768 @@
+The Annals of Applied Statistics
+2023, Vol. 17, No. 2, 1681–1700
+https://doi.org/10.1214/22-AOAS1689
+© Institute of Mathematical Statistics, 2023
+
+distinct: A NOVEL APPROACH TO DIFFERENTIAL
+DISTRIBUTION ANALYSES
+B Y S IMONE T IBERI1,2,a iD, H ELENA L. C ROWELL2,b , PANTELIS S AMARTSIDIS3,d iD,
+L UKAS M. W EBER4,e AND M ARK D. ROBINSON2,c iD
+1 Department of Statistical Sciences, University of Bologna, a Simone.Tiberi@unibo.it
+2 Department of Molecular Life Sciences and Swiss Institute of Bioinformatics, University of Zurich, b Helena.Crowell@uzh.ch,
+c mark.robinson@mls.uzh.ch
+3 MRC Biostatistics Unit, School of Clinical Medicine, University of Cambridge, d pantelis.samartsidis@mrc-bsu.cam.ac.uk
+4 Department of Biostatistics, Johns Hopkins Bloomberg School of Public Health, e lukas.weber@jhu.edu
+
+We present distinct, a general method for differential analysis of full
+distributions that is well suited to applications on single-cell data, such as
+single-cell RNA sequencing and high-dimensional flow or mass cytometry
+data. High-throughput single-cell data reveal an unprecedented view of cell
+identity and allow complex variations between conditions to be discovered;
+nonetheless, most methods for differential expression target differences in
+the mean and struggle to identify changes where the mean is only marginally
+affected. distinct is based on a hierarchical nonparametric permutation approach and, by comparing empirical cumulative distribution functions, identifies both differential patterns involving changes in the mean as well as more
+subtle variations that do not involve the mean. We performed extensive benchmarks across both simulated and experimental datasets from single-cell RNA
+sequencing and mass cytometry data, where distinct shows favourable performance, identifies more differential patterns than competitors, and displays
+good control of false positive and false discovery rates. distinct is available
+as a Bioconductor R package.
+
+1. Background. Technology developments in the last decade have led to an explosion
+of high-throughput single-cell data, such as single-cell RNA sequencing (scRNA-seq) and
+high-dimensional flow or mass cytometry data, allowing researchers to investigate biological mechanisms at single-cell resolution. Single-cell data have also extended the canonical
+definition of differential expression by displaying cell-type specific responses across conditions, known as differential state (DS) (Weber et al. (2019)), where genes or proteins vary
+in specific subpopulations of cells, for example, a cytokine response in myeloid cells but not
+in other leukocytes (Kang et al. (2018)). Classical bulk differential expression methods have
+been shown to perform well when used on single-cell measurements (Soneson and Robinson
+(2018), Wang et al. (2019), Squair et al. (2021)) and on aggregated data (i.e., averages or
+sums across cells), also referred to as pseudo-bulk (PB) (Crowell et al. (2020), Weber et al.
+(2019)). However, most bulk and PB tools focus on shifts in the means and may conceal
+information about cell-to-cell heterogeneity. Indeed, single-cell data can show more complex variations (Figure 1 and Supplementary Material Figure 1, Tiberi et al. (2023)); such
+patterns can arise due to increased stochasticity and heterogeneity, for example, owing to
+oscillatory and unsynchronized gene expression between cells or when some cells respond
+differently to a treatment than others (Wang et al. (2019), Korthauer et al. (2016)). In addition to bulk and PB tools, other methods were specifically proposed to perform differential
+analyses on single-cell data; notably: scDD (Korthauer et al. (2016)), SCDE (Kharchenko,
+Received September 2021; revised September 2022.
+Key words and phrases. Differential distribution, differential analyses, differential state, high-throughput
+single-cell data, single-cell RNA-seq, single-cell flow and mass cytometry, permutation tests.
+
+1681
+
+1682
+
+S. TIBERI ET AL.
+
+Silberstein and Scadden (2014)), MAST (Finak et al. (2015)), BASiCS (Vallejos, Marioni and
+Richardson (2015), Vallejos, Richardson and Marioni (2016), Eling et al. (2018)), and mixed
+models (Tung et al. (2017)). Nevertheless, they all present significant limitations: BASiCS
+does not perform cell-type specific differential testing between conditions, scDD does not
+directly handle covariates and biological replicates, while PB, SCDE, MAST, and mixed
+models performed poorly in previous benchmarks when detecting differential patterns that
+do not involve the mean (Korthauer et al. (2016), Crowell et al. (2020)).
+2. Results.
+2.1. distinct’s full distribution approach. To overcome these challenges, we developed
+distinct, a flexible and general statistical methodology to perform differential analyses between groups of distributions. distinct is particularly suitable to compare groups of samples
+(i.e., biological replicates) on single-cell data.
+Our approach computes the empirical cumulative distribution function (ECDF) from the
+individual (e.g., single-cell) measurements of each sample, and compares ECDFs to identify
+changes between full distributions, even when the mean is unchanged or marginally involved
+(Figure 1 and Supplementary Material Figure 1, Tiberi et al. (2023)). First, we compute the
+ECDF of each individual sample; then, we build a fine grid, and at each cut-off we average
+the ECDFs within each group, and compute the absolute difference between such averages.
+A test statistic, s obs , is obtained by adding these absolute differences.
+More formally, assume we are interested in comparing two groups that we call A and B
+and for which NA and NB samples are available, respectively. The ECDF for the ith sam(j )
+ple in the j th group, is denoted by ecdfi (·), for j ∈ {A, B} and i = 1, . . . , Nj . We then
+define K equally spaced cutoffs between the minimum, min, and maximum, max, values
+observed across all samples: b1 , . . . , bK , where bk = min +k × l, for k = 1, . . . , K, with
+l = (max − min)/(K + 1) being the distance between two consecutive cutoffs. We exclude
+(j )
+(j )
+min and max from the cutoffs because, trivially, ecdfi (min) = 0 and ecdfi (max) = 1,
+∀j, i. At every cutoff we compute the absolute difference between the mean ECDF in the two
+groups; our test statistic, s obs , is obtained by adding these differences across all cutoffs,
+(1)
+
+s
+
+obs
+
+NB
+
+(A)
+(B)
+K  NA
+
+
+i=1 ecdfi (bk )
+i=1 ecdfi (bk ) 
+
+=
+−
+
+.
+N
+N
+k=1
+
+A
+
+B
+
+Note that, in differential state analyses, these operations are repeated for every gene-cluster
+combination.
+Intuitively, s obs , which ranges in [0, ∞), approximates the area between the average
+ECDFs, and represents a measure of distance between two groups of densities: the bigger
+s obs , the greater the distance between groups. The number of cutoffs K, which can be defined by users, is set to 25 by default, because no detectable difference in performance was
+observed when further increasing it (data not shown). Note that, although at each cutoff we
+compute the average across each group’s curves, ECDFs are computed separately for each
+individual sample; therefore, our approach still accounts for the within-group variability; indeed, at a given threshold, the average of the sample-specific ECDFs differs from the grouplevel ECDF (i.e., the curve based on all individual measurements from the group). The null
+distribution of s obs is then estimated via a hierarchical nonparametric permutation approach
+(see the Appendix). A major disadvantage of permutation tests, which often restricts its usage on biological data, is that too few permutations are available from small samples. We
+overcome this by permuting cells, which is still possible in small samples, because there are
+many more cells than samples. In principle, this may lead to an inflation of false positives due
+
+distinct: A NOVEL APPROACH TO DIFFERENTIAL DISTRIBUTION ANALYSES
+
+1683
+
+F IG . 1. Cumulative distribution functions (CDFs) unravel differences between distributions. Density (left panels) and CDF (right panels) of five differential patterns: differential variability (DV), and the four proposed by
+Korthauer et al. (2016): differential expression (DE), differential proportion (DP), differential modality (DM),
+and both differential modality and different component means (DB).
+
+to lack of exchangability (see the Appendix); nonetheless, in our analyses distinct provides
+good control of both false positive and false discovery rates.
+Importantly, distinct is general and flexible: it targets complex changes between groups,
+explicitly models biological replicates within a hierarchical framework, does not rely on
+asymptotic theory, avoids parametric assumptions, and can be applied to arbitrary types of
+data. Additionally, distinct can also adjust for sample-level cell-cluster specific covariates
+(i.e., whose effect varies across cell clusters), such as batch effects. In particular, distinct fits
+a linear mixed effects model with the input data (e.g., normalized counts) as response variable, nuisance covariates as fixed effects, and samples as random effects. The method then
+removes the estimated impact of fixed effect covariates and performs differential testing on
+these normalized values (see the Appendix).
+Furthermore, to enhance the interpretability of differential results, distinct provides functionalities to compute (log) fold changes between conditions and to plot densities and ECDFs,
+both for individual samples and at the group level.
+
+1684
+
+S. TIBERI ET AL.
+
+Note that, although distinct and the Kolmogorov–Smirnov (Massey Jr (1951)) (KS) test
+share similarities (they both compare distributions via nonparametric tests), the two approaches present several conceptual differences. First, the KS considers the maximum distance between two ECDFs, while our approach estimates the overall distance between ECDFs
+which, in our view, is a more appropriate way to measure the difference between distributions.
+Second, the KS test only compares two individual densities, while our framework compares
+groups of distributions. Third, while the KS statistic relies on asymptotic theory, our framework uses a permutation test. Finally, a comparison between distinct and scDD (Korthauer
+et al. (2016)) based on the KS test (labelled scDD-KS) shows that our method, compared to
+the KS test, has greater statistical power to detect differential effects and leads to fewer false
+discoveries (see Simulation studies).
+2.2. Simulation studies. We conducted an extensive benchmark, based on scRNA-seq
+and mass cytometry simulated and experimental datasets to investigate distinct’s ability to
+identify differential patterns in subpopulations of cells.
+First, we simulated droplet scRNA-seq data via muscat (Crowell et al. (2020)) (see the
+Appendix). We ran five simulation replicates for each of the differential profiles in Figure 1
+with 10% of the genes being differential in each cluster, where DE (differential expression)
+indicates a shift in the entire distribution, DP (differential proportion) implies two mixture
+distributions with different proportions of the two components, DM (differential modality)
+assumes a unimodal and a bimodal distribution, DB (both differential modality and different
+component means) compares a unimodal and a bimodal distribution with the same overall
+mean, and DV (differential variability) refers to two unimodal distributions with the same
+mean but different variance (Figure 1 and Supplementary Material Figure 1, Tiberi et al.
+(2023)). Each individual simulation consists of 4000 genes, 3600 cells, separated into three
+clusters, and two groups of three samples each, corresponding to an average of 200 cells per
+sample in each cluster.
+We considered six different normalization approaches: counts per million (CPMs), scater’s
+logcounts (McCarthy et al. (2017)), linnorm (Yip et al. (2017)), BASiCS (Vallejos, Marioni and Richardson (2015), Vallejos, Richardson and Marioni (2016), Eling et al. (2018)),
+SCnorm (Bacher et al. (2017)), and residuals from variance stabilizing normalization from sctransform (vstresiduals) (Hafemeister and Satija (2019)). We compared distinct to several PB
+approaches from muscat, based on edgeR (Robinson, McCarthy and Smyth (2010)), limmavoom, and limma-trend (Ritchie et al. (2015)) which emerged among the best performing
+methods for differential analyses from scRNA-seq data (Crowell et al. (2020), Squair et al.
+(2021)). We further considered three methods from muscat based on mixed models (MM),
+namely, MM-dream2, MM-vstresiduals, and MM-nbinom (see the Appendix). Finally, we included scDD (Korthauer et al. (2016)) which is conceptually similar to our approach: scDD
+implements a nonparametric method to detect changes between individual distributions from
+scRNA-seq, based on the Kolmogorov–Smirnov test, scDD-KS, and on a permutation approach, scDD-perm. For scDD-perm we used 100 permutations to reduce the computational
+burden.
+In all scenarios and on all six input data, distinct shows favourable performance: it has
+good statistical power while controlling for the false discovery rate (FDR) (Figure 2). In
+particular, for DE, DP, and DM, distinct has similar performance to the best performing
+competitors (edgeR.linnorm and limma-trend.logcounts), while for DB and DV, it achieves
+significantly higher true positive rate (TPR), especially when using logcounts. PB methods,
+in general, perform well for differential patterns involving changes in the mean (DE, DP,
+and DM) but struggle to identify DB and DV patterns. scDD provides good TPR across all
+patterns when using the KS test on vstresiduals (scDD-KS.vstresiduals), while the TPR is
+
+distinct: A NOVEL APPROACH TO DIFFERENTIAL DISTRIBUTION ANALYSES
+
+1685
+
+F IG . 2. distinct identifies various differential patterns and controls for the FDR. TPR vs. FDR in muscat simulated data; DE, DP, DM, DB, and DV refer to the differential profiles illustrated in Figure 1. Circles indicate
+observed FDR for 0.01, 0.05, 0.1, and 0.2 significance thresholds. Results are averages across the five simulation
+replicates. Each individual replicate consists of 4000 genes, 3600 cells, separated into three clusters, and two
+groups of three samples each, corresponding to an average of 200 cells per sample in each cluster.
+
+significantly reduced when using other inputs and with the permutation approach (scDDperm); however, scDD methods (in particular, scDD-KS.vstresiduals) also show a significant
+inflation of the FDR. In contrast, MM methods provide good control of the FDR but have
+low statistical power in all differential scenarios. We also investigated how normalization
+influences each method’s results (Supplementary Material Figure 2, Tiberi et al. (2023)):
+distinct appears to be the least affected method and displays the smallest variation across
+
+1686
+
+S. TIBERI ET AL.
+
+normalization inputs, possibly due to its nonparametric structure, which can more flexibly
+accommodate various inputs. Given the computational cost of SCnorm, which is significantly
+higher than the other normalizations, we only included this approach in the results from
+the main simulations. Furthermore, among the 25 replicate datasets in Figure 2, SCnorm
+ran in a few minutes on 10 simulations, while it failed to run within a week time (on 10
+cores) on the remaining 15 datasets. Therefore, we excluded SCnorm from Figure 2, and in
+Supplementary Material Figures 3 and 4 (Tiberi et al. (2023)), we report a comparison of
+SCnorm to the remaining normalization methods, on the subset of 10 simulations where all
+normalizations successfully ran. For distinct, edgeR, and limma, no noticeable differences
+are detected between SCnorm and the remaining normalization methods, while for scDD-KS
+SCnorm leads to a higher inflation of the FDR.
+We further simulated five null simulation replicates with no differential patterns; again
+with each simulation having 4000 genes, 3600 cells, three cell clusters and two groups of
+three samples each. In the null simulated data, only limma-trend.basics and limma-trend.cpm
+present a mild inflation of false positives, while MM and, particularly, edgeR.basics lead
+
+F IG . 3. distinct has uniform null p-values. Density of raw p-values in muscat null simulated data; each replicate
+represents a different null simulation. Each individual replicate consists of 4000 genes, 3600 cells, separated into
+three clusters, and two groups of three samples each, corresponding to an average of 200 cells per sample in each
+cluster.
+
+distinct: A NOVEL APPROACH TO DIFFERENTIAL DISTRIBUTION ANALYSES
+
+1687
+
+to overly conservative p-values; instead, distinct and scDD show approximately uniform pvalues for all types of input data (Figure 3).
+We also extended previous simulations to add a cell-type specific batch effect, that is, a
+batch effect that affects differently each cell type (Crowell et al. (2020), Lütge et al. (2021)).
+In particular, we simulated two batches, which we call b1 and b2 , with one group of samples
+having two samples associated to b1 and one to b2 , and the other group of samples having
+two samples from batch b2 and one from b1 . Differential results are substantially unchanged
+(Supplementary Material Figure 5, Tiberi et al. (2023)) which shows distinct can effectively
+remove nuisance confounders.
+Furthermore, we performed various sensitivity analyses and investigated how results are
+affected when varying: (i) the number of cells, (ii) the library size, (iii) the dispersion parameter, (iv) the fraction of significant genes, and (v) the sample sizes in each group. In particular,
+we simulated 50, 100, 200 (as in the original simulation), and 400 cells per sample in each
+cluster. We further modified the library size and dispersion parameters of the negative binomial model used by muscat to simulate scRNA-seq data, influencing the mean expression
+and cell-to-cell variability, respectively, by considering values 1/5, 1/2, 2, and 5 times as big
+as those used in the original simulation. In addition, we varied the percentage of simulated
+differential genes as 1, 5, 10 (as in the original simulation), and 20%, and considered various
+unbalanced designs by comparing two groups of different sample sizes: three vs. two, four
+vs. three, and five vs. three. Overall, increasing the number of cells or the library size and
+decreasing the dispersion have a positive impact on the performance of all methods by improving their ability to detect differential effects (i.e., true positive rate); nonetheless, none
+of these factors seem to affect the relative ranking of methods which remains globally stable
+(Figure 4 and Supplementary Material Figures 6–7, Tiberi et al. (2023)). In addition, changing the fraction of significant genes and considering unbalanced designs does not appear to
+introduce systematic changes in performance (Supplementary Material Figures 8–9, Tiberi
+et al. (2023)). Note that, in these sensitivity analyses, we excluded MM models due to the
+high computational cost and low statistical power displayed in the previous analyses.
+From a computational perspective, distinct required an average time of 3.2 to 4.5 minutes
+per simulation, which is higher than PB methods (0.1 to 0.2 minutes) and scDD-KS (0.5 to
+0.7 minutes) but significantly lower than MM approaches (29.4 to 297.3 minutes) and scDDperm (544.7 to 2085.6 minutes) (Figure 5 and Supplementary Material Table 1, Tiberi et al.
+(2023)). All methods were run on three cores, except PB approaches, which used a single
+core, because they do not allow for parellel computing.
+We also considered an alternative popular droplet scRNA-seq data simulator, SplatPOP
+(Azodi et al. (2021)), which represents a generalization of Splatter (Zappia, Phipson and Oshlack (2017)), that allows multisample multigroup synthetic data to be generated. In particular,
+we simulated 20,345 genes from a human genome with two groups of four samples each, and
+100 cells per sample, belonging to the same cluster of cells, for a total of 800 cells across all
+samples. We ran eight differential simulations, with 10% of genes truly differential between
+groups, by varying the location (de.facLoc) and scale (de.facScale) differential parameters,
+mainly affecting the mean and variance, respectively (see the Appendix). We considered the
+same normalization and differential methods, as in the muscat simulation (except MM and
+scDD-perm which were not considered due to the high computational cost and low statistical
+power displayed above). As expected, for all methods, differential patterns are easier to detect as the magnitude of the difference increases, with differential location patterns having a
+higher true positive rate than differential scale patterns. While all methods control the FDR,
+in all simulations distinct achieves substantially higher TPR than competitors (Figure 6). We
+also repeated the same simulations, including a batch effect with two batches, with the same
+scale and location differential parameters for the batch, and group differences (i.e., increasing
+
+1688
+
+S. TIBERI ET AL.
+
+F IG . 4. distinct achieves good performance when varying the number of available cells. TPR vs. FDR in muscat
+simulated data; with 50, 100, 200 and 400 cells per cluster-sample combination, corresponding to a total of
+900, 1800, 3600, and 7200 cells, respectively. Results are aggregated over the five replicate simulations of each
+differential type (DE, DP, DM, DB, and DV), contributing in equal fraction. Each individual simulation replicate
+consists of 4000 genes, three cell clusters and two groups of three samples each. Circles indicate observed FDR for
+0.01, 0.05, 0.1, and 0.2 significance thresholds. Note that scDD-perm and MM were excluded from this analysis
+due to their computational cost.
+
+together from 0.2 to 1.5). Again, we excluded scDD from these analyses because it cannot
+handle covariates directly. Results agree with those from the muscat batch effect simulation
+study: FDR and TPRs are mostly unchanged when introducing nuisance covariates with only
+a minor decrease in the TPR in stronger batch effects, that is, when de.facLoc and de.facScale
+are 1 and 1.5 (Supplementary Material Figure 10, Tiberi et al. (2023)) which again indicates
+that distinct can effectively control for nuisance covariates.
+We further considered the semisimulated mass cytometry data from Weber et al. (2019)
+(labelled diffcyt simulation), where spike-in signals were computationally introduced in experimental data (Bodenmiller et al. (2012)), hence maintaining the properties of real biological data while also embedding a known ground truth signal. We evaluated distinct and two
+methods from diffcyt, based on limma (Ritchie et al. (2015)) and linear mixed models (LMM),
+which outperformed competitors on these same data (Weber et al. (2019)). In particular, we
+considered three datasets from Weber et al. (2019): the main DS dataset and two more where
+differential effects were diluted by 50 and 75%. Each dataset consists of 24 protein markers, 88,435 cells, and two groups (with and without spike-in signal) of eight samples each.
+Measurements were first transformed, and then cells were grouped into subpopulations with
+two separate approaches (see the Appendix): (i) similarly to the muscat simulation study,
+
+distinct: A NOVEL APPROACH TO DIFFERENTIAL DISTRIBUTION ANALYSES
+
+1689
+
+F IG . 5. distinct requires more computational resources than PB and scDD-KS methods but significantly less
+than MM and scDD-perm models. Average computing time, expressed in minutes, in muscat main simulations
+(Figures 2–3). For each method, times are averaged across simulation types (DE, DP, DM, DB, DV, and null) and,
+for each type, across the five replicate simulations; in each replicate 3600 cells are available (200, on average,
+per cluster-sample combination). distinct, MM, and scDD models were run on three cores, while pseudo-bulk
+methods based on edgeR and limma used a single core because they do not allow for parellel computing. Note
+that scDD-perm requires much longer on vstresiduals than on the other normalized data, because scDD performs
+differential testing on nonzero values: vstresiduals, (unlike linnorm, cpm, and basics normalized data) are not
+zero-inflated and, therefore, many more cells have to be used for differential testing.
+
+cell labels were defined based on eight manually annotated cell types (Weber et al. (2019))
+(Figure 7(a)), and (ii) as in the original diffcyt study from Weber et al. (2019), cells were
+grouped into 100 high-resolution clusters (based on 10 cell-type markers, see the Appendix)
+via unsupervised clustering (Figure 7(b)). In the main simulation distinct achieves higher TPR
+when considering cell-type labels (Figure 7(a), “main”), while all methods exhibit substantially overlapping performance when using unsupervised clustering (Figure 7(b), “main”). In
+both clustering approaches, as the magnitude of the differential effect decreases, the distance
+between methods increases: diffcyt tools show a significant drop in the true positive rate,
+whereas distinct maintains a higher TPR while effectively controlling for the false discovery
+rate (FDR) (Figures 7(a)–(b) and Supplementary Material Figure 11, Tiberi et al. (2023)).
+This indicates that distinct has good statistical power to detect even small changes between
+conditions. We also considered the three replicate null datasets from Weber et al. (2019) (i.e.,
+with no differential effect), containing 24 protein markers and 88,438 cells across eight cell
+types, and found that all methods display approximately uniform p-values (Figure 7(c)).
+2.3. Experimental data analyses. In order to investigate false positive rates (FPRs) in
+real data, we considered two experimental scRNA-seq datasets, where no differential signals
+were expected, by comparing samples from the same experimental condition. Given the high
+computational cost and low power of MM and the high FDR of scDD models, for the real
+
+1690
+
+S. TIBERI ET AL.
+
+F IG . 6. distinct displays higher TPR than competitors. TPR vs. FDR in SplatPop simulated data, with various
+degrees of differential location (left) and scale (right) parameters, primarily affecting the mean and variance,
+respectively. Circles indicate observed FDR for 0.01, 0.05, 0.1, and 0.2 significance thresholds. Each simulation
+consists of 20,345 genes genes, 800 cells (belonging to the same cluster), and two groups of four samples each,
+corresponding to an average of 100 cells per sample.
+
+data analyses we only included distinct and PB methods. We considered gene-cluster combinations with at least 20 nonzero cells across all samples. The first dataset (labelled T-cells)
+consists of a Smart-seq2 scRNA-seq dataset of 19,875 genes and 11,138 T cells isolated from
+peripheral blood from 12 colorectal cancer patients (Zhang et al. (2019)). We automatically
+
+distinct: A NOVEL APPROACH TO DIFFERENTIAL DISTRIBUTION ANALYSES
+
+1691
+
+F IG . 7. distinct shows high power while controlling for false positive and false discovery rates. (a)–(b) TPR
+vs. FDR in diffcyt semisimulated data. “main,” “less 50,” and “less 75” indicate the main simulation, and those
+where differential effects are diluted by 50 and 75%, respectively. Each simulation consists of 88,435 cells and two
+groups of eight samples each. Circles indicate observed FDR for 0.01, 0.05, 0.1, and 0.2 significance thresholds:
+(a) As in the muscat simulation study, cells were clustered into eight populations based on manually annotated cell
+types (Weber et al. (2019)). (b) As in Weber et al. (2019), cells were grouped in 100 high-resolution clusters via
+unsupervised clustering. (c) Density of raw p-values in diffcyt null semisimulated data; each replicate represents
+a different null simulation. Each replicate consists of 88,438 cells and two groups of eight samples each. As in
+Weber et al. (2019), cells were clustered in an unsupervised manner.
+
+separated cells in 11 clusters, via igraph (Amezquita et al. (2020), Csardi and Nepusz (2006)),
+and generated replicate datasets, by randomly separating, three times, the 12 patients to two
+groups of size 6. The second dataset (labelled Kang) contains 10x droplet-based scRNA-seq
+peripheral blood mononuclear cell data from eight Lupus patients, before (controls) and after
+(stimulated) 6h-treatment with interferon-β (INF-β), a cytokine known to alter the transcriptional profile of immune cells (Kang et al. (2018)). The full dataset contains 35,635 genes
+and 29,065 cells, which are separated, via manual annotation (Kang et al. (2018)), into eight
+cell types. One of the eight patients was removed, as it appears to be a potential outlier
+
+1692
+
+S. TIBERI ET AL.
+
+F IG . 8. On experimental scRNA-seq data, distinct has almost-uniform null p-values. Density of raw p-values
+in the null T-cells (top) and Kang (bottom) experimental data. Each replicate represents a random partition of
+samples in two groups. The T-cells data consists of 12 samples and 11,138 cells across 11 clusters. For the Kang
+dataset we retained seven samples and 11,854 cells across eight clusters.
+
+(Supplementary Material Figures 12–14, Tiberi et al. (2023)). Here, we only included singlet
+cells and cells assigned to a cell population and considered control samples only, resulting
+in 11,854 cells and 10,891 genes. Again, we artificially created three replicate datasets by
+randomly assigning the seven retained control samples in two groups of size 3 and 4. In both
+null analyses we found that limma-trend, particularly when using CPMs, leads to an increase
+of FPRs, distinct’s p-values are only marginally inflated toward 0, while edgeR and limmavoom are the most conservative methods and provide the best control of FPRs (Figure 8 and
+Supplementary Material Tables 2–3, Tiberi et al. (2023)). Regarding normalization, linnorm
+and BASiCS lead to the most conservative p-values and smallest false positive rates.
+We then considered again the Kang dataset and performed a DS analysis between controls
+and stimulated samples. Again, we removed one potential outlier patient and only considered
+
+distinct: A NOVEL APPROACH TO DIFFERENTIAL DISTRIBUTION ANALYSES
+
+1693
+
+F IG . 9. distinct discovers noncanonical differential patterns. Density of logcounts for nine examples of differential patterns identified by distinct on all input data (adjusted p-values < 0.05), and not by any PB tool (adjusted
+p-values > 0.05), on the Kang dataset when comparing controls and stimulated samples. Gene RPL13 was identified in FCGR3A+ Monocytes (second row) and in NK cells (third row), while all other genes were detected in
+Dendritic cells. Each line represents a sample.
+
+singlet cells and cells assigned to a cell population; we further filtered gene-cluster combinations with less than 20 nonzero cells across all samples, resulting in 12,045 genes and
+23,571 cells across eight cell types and 14 samples. We found that distinct identifies more
+differential patterns than PB methods, with edgeR and limma-voom being the most conservative methods and that its results are very coherent across different input data (Supplementary
+Material Figure 15, Tiberi et al. (2023)). When visually investigating the gene-cluster combinations detected by distinct (adjusted p-value < 0.1), on all five input data (CPMs, logcounts,
+linnorm, BASiCS, and vstresiduals), and not detected by any of the 10 PB approaches (adjusted p-value > 0.1), we found several interesting noncanonical differential patterns (Figure 9 and Supplementary Material Figures 16–27, Tiberi et al. (2023)). In particular, gene
+MARCKSL1 displays a DB pattern, with stimulated samples having higher density on the
+tails and lower in the centre of the distribution, gene RPL13 mirrors classical DE, while the
+other genes seem to emulate DP profiles. Interestingly, 10 out of 11 of these genes are known
+tumor prognostic markers: H2AZ2 for cervical and renal cancer, SRSF9 for liver cancer and
+melanoma, RPL24 for renal and thyroid cancer, HNRNPA0 for renal and pancreatic cancer,
+MARCKSL1 for liver and renal cancer, GTF3C6 for liver cancer, RPL13 for endometrial and
+renal cancer, PGK1 for breast, head and neck, cervical, liver, and pancreatic cancer, KDELR2
+for renal, head and neck, and glioma cancer, and RPL11 for renal and breast cancer (Uhlén
+et al. (2015)). This is an interesting association, considering that INF-β stimulation is known
+to inhibit and interfere with tumor progression (Qin et al. (1998), Doherty et al. (2017)).
+Additionally, Supplementary Material Figures 16–27 (Tiberi et al. (2023)) show how dis-
+
+1694
+
+S. TIBERI ET AL.
+TABLE 1
+Percentage of unique gene/cell-type identifications that
+are unique to each method. Since methods return
+significantly different number of significant results, for
+each method, we selected the most significant 1000
+results. For every method we then compute the fraction
+of such results that are unique, that is, not in common
+with the top 1000 results returned by any other method
+Method
+distinct.logcounts
+distinct.basics
+limma-trend.logcounts
+distinct.cpm
+distinct.vstresiduals
+edgeR.linnorm
+limma-trend.vstresiduals
+limma-trend.basics
+edgeR.counts
+edgeR.basics
+distinct.linnorm
+limma-trend.linnorm
+limma-voom.counts
+edgeR.cpm
+limma-trend.cpm
+
+% of unique results
+0.3
+0.8
+0.9
+1.0
+1.1
+1.2
+1.5
+1.5
+1.7
+3.0
+3.6
+3.7
+5.6
+10.4
+26.8
+
+tinct can identify differences between groups of distributions, even when only a portion of
+the ECDF varies between conditions. Finally, we computed the fraction of detected genes
+that are unique by each method. Given that a ground truth is absent, we speculate that genecluster combinations detected by multiple methods are more likely to be truly differential,
+while those detected by a single method are more likely to be false positive detections. Since
+methods return widely different number of significant genes, for each method, we considered
+the top (i.e., smallest p-value) 1000 genes per cell type. We then computed the percentage of
+results that are unique to each method (Table 1), that is, not in common with the top 1000
+results returned by any other method. Overall, distinct displays a lower fraction of unique
+results (1.4% on average across all input data) compared to edgeR (4%) and limma (6.7%).
+It is also interesting to note that scater’s logcounts normalization lead to the two smallest
+fractions of unique values (i.e., distinct.logcounts and limma-trend.logcounts).
+3. Discussion. High-throughput single-cell data can display complex differential patterns; nonetheless, most methods for differential expression fail to identify changes where
+the mean is not affected. To overcome the limitations of present differential tools, we have
+developed distinct, a novel method to identify differential patterns between groups of distributions which is particularly well suited to perform differential analyses on high-throughput
+single-cell data. distinct is based on a flexible hierarchical multisample full-distribution nonparametric approach. In order to compare it to state-of-the-art differential methods, we ran
+extensive benchmarks on both simulated and experimental datasets from scRNA-seq and
+mass cytometry data, where our approach exhibits favourable performance, provides good
+control of the FNR and FDR, and is able to identify more patterns of differential expression,
+compared to canonical tools, even when the overall mean is unchanged. In particular, our
+approach displays a higher statistical power (i.e., TPR) not only more than PB methods but
+also compared to other nonparametric frameworks from scDD, based on the Kolmogorov–
+Smirnov test statistic (scDD-KS) and on permutation tests (scDD-perm). distinct also allows
+
+distinct: A NOVEL APPROACH TO DIFFERENTIAL DISTRIBUTION ANALYSES
+
+1695
+
+for biological replicates, does not rely on asymptotic theory, which could be inaccurate in
+small sample sizes (typical of biological data), and avoids parametric assumptions that may
+be challenging to meet in single-cell data. Additionally, distinct can also effectively adjust
+for sample-level cell-cluster specific covariates (i.e., whose effect varies across cell clusters),
+such as batch effects (Supplementary Material Figure 5, Tiberi et al. (2023)). Importantly,
+distinct is a very general test that, due to its nonparametric nature, can be applied to various
+types of data, even beyond the single-cell applications shown here. Furthermore, thanks to
+its flexible form, we have shown in our simulations that distinct has the most consistent performance across normalization approaches (Supplementary Material Figures 2 and 4, Tiberi
+et al. (2023)).
+However, these advantages come at the expense of a higher computational burden, particularly when compared to PB methods or KS approaches (Figure 5). Nonetheless, by employing clever computational techniques (i.e., parallel computing and C++ coding within R), the
+method runs within minutes on a laptop, even for large datasets. Overall, we believe that distinct represents a valid alternative for differential detections from single-cell data, particularly
+when interest lies beyond canonical differences in means, as it allows to enhance statistical
+power at the cost of a reasonable increase in the computational time.
+Finally, although we have focused here on comparing two groups of samples, several future extensions are possible to allow our framework to be applied to different scenarios. For
+instance, by suitably modifying the test statistics in (1), one may ideally extend our approach
+to perform a joint differential test between three of more groups of samples. Although it is
+worth noting that in the presence of three or more experimental conditions, at present, it is still
+possible to run pairwise comparisons between pairs of conditions. While a joint test across all
+groups may certainly be of interest in some cases, from our experience, comparisons between
+pairs of groups are usually more used among scientists. In addition, as we were suggested by
+a user, distinct could be employed to compare cell clusters instead of experimental conditions, hence discovering differential genes between cell clusters (e.g., cell types), even from
+individual samples.
+APPENDIX: METHODS
+Permutation test. In order to test for differences between groups, we employ a hierarchical permutation approach: to estimate the null distribution of s obs , we permute the individual
+observations (e.g., single-cell measurements) instead of the samples. Note that this violates
+the exchangeability assumption of permutation tests, and hence, p-values are not guaranteed
+to be uniformly distributed under the null hypothesis; nonetheless, in our simulated and experimental analyses we empirically show that distinct provides good control of both false
+positive and false discovery rates. We randomly permute individual observations P times
+across all samples and groups, by retaining the original sample sizes. We denote by sp the
+test statistic computed at the pth permutation, p = 1, . . . , P . A p-value, p̃, is obtained as
+(Phipson and Smyth (2010))
+P
+
+(2)
+
+p̃ =
+
+p=1 1(sp ≥ s
+
+obs ) + 1
+
+,
+P +1
+where 1(cond) is 1, if cond is true, and 0 otherwise. In order to accurately infer small p-values,
+when p̃ is below some predefined thresholds, the number of permutations are automatically
+increased, and p̃ is recomputed. By default, distinct initially computes 100 permutations;
+when p̃ ≤ 0.1, these are increased to 500; when the new p̃ ≤ 0.01, we use 2000 permutations
+which are further increased to 10,000 if p̃ ≤ 0.001. Note that the number of permutations
+(i.e., 100, 500, 2000, and 10,000) can be specified by the user.
+Covariates. Assume we observe Z nuisance covariates and that N samples are available
+across all groups, where for the ith sample we observe Ci values (e.g., single-cell measure-
+
+1696
+
+S. TIBERI ET AL.
+
+ments). We fit the following linear mixed effects model:
+(3)
+
+yc(i) = β0 +
+
+Z
+
+
+βz Xz(i) + αi + c(i)
+
+for i = 1, . . . , N, and c = 1, . . . , Ci ,
+
+z=1
+(i)
+
+where yc represents the cth observation for the ith sample, β0 is the intercept of the model,
+Xz(i) indicates the zth covariate in the ith sample, βz denotes the fixed effect coefficient for
+the zth covariate, αi represents the random effect term for the ith sample, and c(i) is the
+(zero-mean) residual for the cth observation in the ith sample. We assume that random terms
+are normally distributed as αi ∼ N (0, σi2 ), where N (a, b) denotes the normal distribution
+with mean a and variance b. Note that, due to the random effect terms, observations from
+the same sample are positively correlated, while observations between different samples are
+independent. We infer model parameters via maximum likelihood, with the estimated values
+for the fixed effect terms denoted by β̂0 , . . . , β̂Z . We then remove the estimated effect of nui
+(i)
+sance covariates as yc(i) − Z
+z=1 β̂z Xz ; differential testing is performed, as described above,
+on these normalized values. In DS analyses, model (3) is fit, separately, for every gene-cluster
+combination, hence accommodating for cell-type specific effects of covariates.
+Normalization. In scRNA-seq datasets, CPMs, and logcounts were computed via scater
+Bioconductor R package (McCarthy et al. (2017)), vstresiduals were calculated via sctransform R package (Hafemeister and Satija (2019)) (except for the T-cells data, where, due to
+a failure of sctransform’s variance stabilizing normalization, we used DESeq2’s vst transformation (Love, Huber and Anders (2014))), while linnorm, BASiCS, and SCnorm normalized
+data were calculated with the respective Bioconductor R packages (Yip et al. (2017), Vallejos,
+Marioni and Richardson (2015), Vallejos, Richardson and Marioni (2016), Eling et al. (2018),
+Bacher et al. (2017)). For SCnorm, following the author’s suggestions, we normalized each
+cell cluster (three in total) separately, using samples as Conditions parameter.
+In mass cytometry datasets, measurements were transformed via diffcyt’s transformData
+function which applies an arcsinh transformation.
+muscat simulation and Kang data. In all muscat simulations we used the control samples of the Kang dataset as anchor data; as in the real data analyses, we excluded one sample,
+as it emerged as a potential outlier (Supplementary Material Figures 12–14, Tiberi et al.
+(2023)), and only considered singlet cells and cells assigned to a cell population. In muscat’s
+simulation studies we considered gene-cluster combinations with simulated expression mean
+greater than 0.2; for DB patterns; we increased this threshold to 1 because with low expression values differences are not visible by eye. In the simulation, when varying the library
+size (Supplementary Material Figure 6, Tiberi et al. (2023)), we filtered gene-clusters combinations with at least 50 nonzero cells. For every simulation, five replicates were simulated,
+and results were averaged across replicates. In the main simulation (Figure 2) and the batch
+effect simulation (Supplementary Material Figure 5, Tiberi et al. (2023)), we simulated from
+a paired design two groups of three samples each, with 4000 genes and 3600 cells distributed
+in three clusters (corresponding to an average of 200 cells per sample in each cluster). For
+the simulation study when varying the number of cells (Figure 4), the total numbers of available cells were 900, 1800, 3600, and 7200, corresponding to an average of 50, 100, 200, and
+400 cells per sample in every cluster. For the differential simulations, we used log2-FC values of 1 for DE, 1.5 for DP and DM, and 3 for DB and DV. For the batch effect simulation
+study we used a modified version of muscat, developed by Almut Luetge at the Robinson
+lab (available at: https://github.com/SimoneTiberi/distinct_manuscript) which allows simulating cluster-specific batch effects (Crowell et al. (2020), Lütge et al. (2021)). All muscat
+
+distinct: A NOVEL APPROACH TO DIFFERENTIAL DISTRIBUTION ANALYSES
+
+1697
+
+simulation studies as well as the Kang nonnull data analysis were performed by editing the
+original snakemake workflow from Crowell et al. (2020). PB methods were applied on aggregated data by summing cell-level measurements; for differential testing we used muscat’s
+pbDS function (Crowell et al. (2020)). Mixed model methods were implemented, via muscat’s mmDS function, using the same approaches as in Crowell et al. (2020): in MM-dream2
+and MM-vstresiduals linear mixed models were applied to log-normalized data with observational weights and variance-stabilized data, respectively; while in MM-nbinom, generalized
+linear mixed models were fitted directly to raw counts. In the muscat simulations and in the
+Kang nonnull data analysis, we accounted for the paired design by modelling the patient ID
+as a covariate in all methods that allow for covariates (i.e., distinct, PB, and MM).
+splatPop simulation. In SplatPOP simulated data, we used a human genome, version
+19, downloaded from https://www.gencodegenes.org/human/release_19.html. We ran a total of 16 simulations: eight with and eight without batch effects as nuisance covariate. In
+each case, we ran four differential location (“de.facLoc” parameter) and four differential
+scale (“de.facScale” parameter) simulations, with differential parameters equals to 0.2, 0.5,
+1, and 1.5. In every simulation, 10% of genes were differential between groups, and a total of
+20,345 genes and 800 cells were simulated (100 per sample). In the simulation with batch effects, the eight samples were randomly assigned to two batches, and the differential location
+and scale parameters between batches (“batch.facLoc” and “batch.facScale”, respectively)
+matched those between groups of samples (“de.facLoc” and “de.facScale”). For more details
+on how SplatPOP’s data is simulated, please refer to the original manuscript (Azodi et al.
+(2021)) and vignettes.
+diffcyt simulation. The diffcyt semisimulated data originates from a real mass cytometry
+dataset of healthy peripheral blood mononuclear cells from two paired groups of eight samples each (Bodenmiller et al. (2012)); one group contains unstimulated cells, while the other
+was stimulated with B cell receptor/Fc receptor cross-linker. The original dataset contains
+a total of 172,791 cells and 24 protein markers: 10 of these are cell-type markers used for
+cell clustering, while 14 are cell state markers used for differential state analyses; the distinction between cell state and cell-type markers is based on prior biological knowledge (Weber
+et al. (2019)). In Weber et al. (2019), semisimulated data were generated by separating the
+cells of each unstimulated sample in two artificial samples; a differential signal was then
+computationally introduced by replacing, in one group, unstimulated B cells with B cells
+from stimulated samples. Measurements were transformed and cells clustered via diffcyt’s
+transformData (which applies an arcsinh transformation) and generateClusters functions,
+respectively. For the DS simulation in Figure 7(b), as in Weber et al. (2019), we evaluated
+methods’ performance in terms of detecting DS for phosphorylated ribosomal protein S6
+(pS6) in B cells which is the strongest differential signal across the cell types in this dataset
+(Weber et al. (2019), Nowicka et al. (2017)). For the DS simulation in Figure 7(a), we considered previously manually annotated cell types (Weber et al. (2019)) and included all 14 cell
+state markers. diffcyt’s limma and LMM methods were applied via diffcyt’s testDS_limma
+and testDS_LMM functions, respectively (Weber et al. (2019)). We accounted for the paired
+design by modelling the patient ID as a covariate.
+P-values adjustment. All p-values were adjusted via Benjamini–Hochberg correction
+(Benjamini and Hochberg (1995)). In diffcyt simulations we used globally adjusted p-values
+for all methods; that is, p-values from all clusters are jointly adjusted once. However, since
+PB methods were found to be overconservative when globally adjusting p-values (Crowell
+et al. (2020)), in muscat simulations and Kang discovery analyses, we used locally adjusted
+p-values for all methods.
+
+1698
+
+S. TIBERI ET AL.
+
+Software versions. All analyses were performed via R software version 4.0.0, with Bioconductor packages from release 3.11.
+Availability. distinct is freely available as a Bioconductor R package at: https://
+bioconductor.org/packages/distinct. The scripts used to run all analyses are available on
+GitHub (https://github.com/SimoneTiberi/distinct_manuscript, version v4), Zenodo (DOI:
+10.5281/zenodo.7071265), and in the Supplementary Material (Tiberi et al. (2023)). The
+diffcyt simulated data is available via FlowRepository (accession ID FR-FCM-ZYL8
+(Weber et al. (2019))) and HDCytoData R Bioconductor package (Weber and Soneson
+(2019)); the Kang dataset can be accessed via muscData R Bioconductor package (Crowell
+(2020)); the T-cells dataset is deposited on the European Genome-phenome (accession id
+EGAD00001003910 (Zhang et al. (2019))).
+Acknowledgments. We acknowledge Almut Luetge, Brian D. M. Tom, Christina Azodi,
+Davis McCarthy, Reinhard Furrer, and the entire Robinson lab for precious comments and
+suggestions.
+ST conceived the method, implemented it, performed all analyses, and wrote the
+manuscript. ST and MDR designed the study. HLC and LMW contributed to muscat and
+diffcyt simulation studies, respectively. PS contributed to the computational development of
+distinct and to the revision process. All authors read, contributed to, and approved the final
+article.
+The authors declare no competing interests.
+Corresponding author: Simone Tiberi.
+Funding. This work was supported by Forschungskredit to ST (Grant number FK-19113) as well as by the Swiss National Science Foundation to MDR (Grants 310030_175841,
+CRSII5_177208). MDR acknowledges support from the University Research Priority Program Evolution in Action at the University of Zurich.
+SUPPLEMENTARY MATERIAL
+Supplementary tables and figures (DOI: 10.1214/22-AOAS1689SUPPA; .pdf). This
+supplementary file contains additional tables and figures.
+Source code (DOI: 10.1214/22-AOAS1689SUPPB; .zip). This supplementary file contains the scripts used to perform all the analyses presented in the manuscript.
+REFERENCES
+A MEZQUITA , R. A., L UN , A. T., B ECHT, E., C AREY, V. J., C ARPP, L. N., G EISTLINGER , L., M ARINI , F.,
+RUE -A LBRECHT, K., R ISSO , D. et al. (2020). Orchestrating single-cell analysis with Bioconductor. Nat.
+Methods 17 137–145.
+A ZODI , C. B., Z APPIA , L., O SHLACK , A. and M C C ARTHY, D. J. (2021). splatPop: Simulating population scale
+single-cell RNA sequencing data. Genome Biol. 22 1–16.
+BACHER , R., C HU , L.-F., L ENG , N., G ASCH , A. P., T HOMSON , J. A., S TEWART, R. M., N EWTON , M. and
+K ENDZIORSKI , C. (2017). SCnorm: Robust normalization of single-cell RNA-seq data. Nat. Methods 14 584–
+586.
+B ENJAMINI , Y. and H OCHBERG , Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. J. Roy. Statist. Soc. Ser. B 57 289–300. MR1325392
+B ODENMILLER , B., Z UNDER , E. R., F INCK , R., C HEN , T. J., S AVIG , E. S., B RUGGNER , R. V., S I MONDS , E. F., B ENDALL , S. C., S ACHS , K. et al. (2012). Multiplexed mass cytometry profiling of cellular
+states perturbed by small-molecule regulators. Nat. Biotechnol. 30 858–867.
+C ROWELL , H. L. (2020). muscData: Multi-sample multi-group scRNA-seq data. R package version 1.1.2.
+
+distinct: A NOVEL APPROACH TO DIFFERENTIAL DISTRIBUTION ANALYSES
+
+1699
+
+C ROWELL , H. L., S ONESON , C., G ERMAIN , P.-L., C ALINI , D., C OLLIN , L., R APOSO , C., M ALHOTRA , D.
+and ROBINSON , M. D. (2020). muscat detects subpopulation-specific state transitions from multi-sample
+multi-condition single-cell transcriptomics data. Nat. Commun. 11 1–12.
+C SARDI , G. and N EPUSZ , T. (2006). The igraph software package for complex network research. Int. J. Complex
+Syst. 1695 1–9.
+D OHERTY, M. R., C HEON , H., J UNK , D. J., V INAYAK , S., VARADAN , V., T ELLI , M. L., F ORD , J. M.,
+S TARK , G. R. and JACKSON , M. W. (2017). Interferon-beta represses cancer stem cell properties in triplenegative breast cancer. Proc. Natl. Acad. Sci. USA 114 13792–13797.
+E LING , N., R ICHARD , A. C., R ICHARDSON , S., M ARIONI , J. C. and VALLEJOS , C. A. (2018). Correcting the
+mean-variance dependency for differential variability testing using single-cell RNA sequencing data. Cell Syst.
+7 284–294.
+F INAK , G., M C DAVID , A., YAJIMA , M., D ENG , J., G ERSUK , V., S HALEK , A. K., S LICHTER , C. K.,
+M ILLER , H. W., M C E LRATH , M. J. et al. (2015). MAST: A flexible statistical framework for assessing
+transcriptional changes and characterizing heterogeneity in single-cell RNA sequencing data. Genome Biol.
+16 1–13.
+H AFEMEISTER , C. and S ATIJA , R. (2019). Normalization and variance stabilization of single-cell RNA-seq data
+using regularized negative binomial regression. Genome Biol. 20 1–15.
+K ANG , H. M., S UBRAMANIAM , M., TARG , S., N GUYEN , M., M ALISKOVA , L., M C C ARTHY, E., WAN , E.,
+W ONG , S., B YRNES , L. et al. (2018). Multiplexed droplet single-cell RNA-sequencing using natural genetic
+variation. Nat. Biotechnol. 36 89.
+K HARCHENKO , P. V., S ILBERSTEIN , L. and S CADDEN , D. T. (2014). Bayesian approach to single-cell differential expression analysis. Nat. Methods 11 740–742.
+KORTHAUER , K. D., C HU , L.-F., N EWTON , M. A., L I , Y., T HOMSON , J., S TEWART, R. and K ENDZIORSKI , C.
+(2016). A statistical approach for identifying differential distributions in single-cell RNA-seq experiments.
+Genome Biol. 17 222.
+L OVE , M. I., H UBER , W. and A NDERS , S. (2014). Moderated estimation of fold change and dispersion for
+RNA-seq data with DESeq2. Genome Biol. 15 550. https://doi.org/10.1186/s13059-014-0550-8
+L ÜTGE , A., Z YPRYCH -WALCZAK , J., K UNZMANN , U. B., C ROWELL , H. L., C ALINI , D., M ALHOTRA , D.,
+S ONESON , C. and ROBINSON , M. D. (2021). CellMixS: Quantifying and visualizing batch effects in singlecell RNA-seq data. Life Sci. Alliance 4 e202001004.
+M ASSEY J R , F. J. (1951). The Kolmogorov–Smirnov test for goodness of fit. J. Amer. Statist. Assoc. 46 68–78.
+M C C ARTHY, D. J., C AMPBELL , K. R., L UN , A. T. and W ILLS , Q. F. (2017). Scater: Pre-processing, quality
+control, normalization and visualization of single-cell RNA-seq data in R. Bioinformatics 33 1179–1186.
+N OWICKA , M., K RIEG , C., C ROWELL , H. L., W EBER , L. M., H ARTMANN , F. J., G UGLIETTA , S.,
+B ECHER , B., L EVESQUE , M. P. and ROBINSON , M. D. (2017). CyTOF workflow: Differential discovery in high-throughput high-dimensional cytometry datasets. F1000Res. 6 748. https://doi.org/10.12688/
+f1000research.11622.3
+P HIPSON , B. and S MYTH , G. K. (2010). Permutation p-values should never be zero: Calculating exact pvalues when permutations are randomly drawn. Stat. Appl. Genet. Mol. Biol. 9 Art. 39, 14 pp. MR2746025
+https://doi.org/10.2202/1544-6115.1585
+Q IN , X.-Q., TAO , N., D ERGAY, A., M OY, P., FAWELL , S., DAVIS , A., W ILSON , J. M. and BARSOUM , J.
+(1998). Interferon-β gene therapy inhibits tumor formation and causes regression of established tumors in
+immune-deficient mice. Proc. Natl. Acad. Sci. USA 95 14411–14416.
+R ITCHIE , M. E., P HIPSON , B., W U , D., H U , Y., L AW, C. W., S HI , W. and S MYTH , G. K. (2015). limma powers
+differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Res. 43 e47–e47.
+ROBINSON , M. D., M C C ARTHY, D. J. and S MYTH , G. K. (2010). edgeR: A Bioconductor package for differential expression analysis of digital gene expression data. Bioinformatics 26 139–140.
+S ONESON , C. and ROBINSON , M. D. (2018). Bias, robustness and scalability in single-cell differential expression
+analysis. Nat. Methods 15 255–261. https://doi.org/10.1038/nmeth.4612
+S QUAIR , J. W., G AUTIER , M., K ATHE , C., A NDERSON , M. A., JAMES , N. D., H UTSON , T. H., H UDELLE , R.,
+Q AISER , T., M ATSON , K. J. et al. (2021). Confronting false discoveries in single-cell differential expression.
+BioRxiv.
+T IBERI , S., C ROWELL , H. L., S AMARTSIDIS , P. and W EBER , L. M. (2023). Supplement to “distinct: A novel approach to differential distribution analyses.” https://doi.org/10.1214/22-AOAS1689SUPPA, https://doi.org/10.
+1214/22-AOAS1689SUPPB
+T UNG , P.-Y., B LISCHAK , J. D., H SIAO , C. J., K NOWLES , D. A., B URNETT, J. E., P RITCHARD , J. K. and
+G ILAD , Y. (2017). Batch effects and the effective design of single-cell gene expression studies. Sci. Rep. 7
+39921.
+
+1700
+
+S. TIBERI ET AL.
+
+U HLÉN , M., FAGERBERG , L., H ALLSTRÖM , B. M., L INDSKOG , C., O KSVOLD , P., M ARDINOGLU , A.,
+S IVERTSSON , Å., K AMPF, C., S JÖSTEDT, E. et al. (2015). Tissue-based map of the human proteome. Science
+347 1260419.
+VALLEJOS , C. A., M ARIONI , J. C. and R ICHARDSON , S. (2015). BASiCS: Bayesian analysis of single-cell
+sequencing data. PLoS Comput. Biol. 11 e1004333. https://doi.org/10.1371/journal.pcbi.1004333
+VALLEJOS , C. A., R ICHARDSON , S. and M ARIONI , J. C. (2016). Beyond comparisons of means: Understanding
+changes in gene expression at the single-cell level. Genome Biol. 17 1–14.
+WANG , T., L I , B., N ELSON , C. E. and NABAVI , S. (2019). Comparative analysis of differential gene expression
+analysis tools for single-cell RNA sequencing data. BMC Bioinform. 20 40.
+W EBER , L. M. and S ONESON , C. (2019). HDCytoData: Collection of high-dimensional cytometry benchmark
+datasets in Bioconductor object formats. F1000Res. 8 1459. https://doi.org/10.12688/f1000research.20210.2
+W EBER , L. M., N OWICKA , M., S ONESON , C. and ROBINSON , M. D. (2019). diffcyt: Differential discovery in
+high-dimensional cytometry via high-resolution clustering. Commun. Biol. 2 1–11.
+Y IP, S. H., WANG , P., KOCHER , J.-P. A., S HAM , P. C. and WANG , J. (2017). Linnorm: Improved statistical
+analysis for single cell RNA-seq expression data. Nucleic Acids Res. 45 e179–e179.
+Z APPIA , L., P HIPSON , B. and O SHLACK , A. (2017). Splatter: Simulation of single-cell RNA sequencing data.
+Genome Biol. 18 1–15.
+Z HANG , Y., Z HENG , L., Z HANG , L., H U , X., R EN , X. and Z HANG , Z. (2019). Deep single-cell RNA sequencing
+data of individual T cells from treatment-naive colorectal cancer patients. Sci. Data 6 1–15.
+
+

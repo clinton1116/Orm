@@ -92,35 +92,36 @@ MY_plot_densities = function(x,
   if(group_level){
     DF = data.frame(x = counts[sel_gene, sel_cluster], 
                     group = group_ids[sel_cluster])
-    gg = ggplot(DF, aes(x=x, group=group, colour=group, fill = group))
+    gg = ggplot(DF, aes(x = x, colour = group))
   }else{
     DF = data.frame(x = counts[sel_gene, sel_cluster], 
                     group = group_ids[sel_cluster],
                     sample = sample_ids[sel_cluster])
-    gg = ggplot(DF, aes(x=x, group=sample, colour=group, fill = group))
+    gg = ggplot(DF, aes(x = x, group = sample, colour = group))
   }
-  
-  # 【修改：计算每组均值用于添加竖线】
-  mean_vals = aggregate(x ~ group, data = DF, FUN = mean)
-  
-  # Density plot:
+
+  # 计算组内中位数，用竖线标记位置（比均值更稳健）
+  median_vals <- aggregate(x ~ group, data = DF, FUN = median)
+
+  # 新样式：线条为主，填充为次要半透明区域
   gg +
-    geom_density(aes(x=x, colour=group, fill = group), 
+    geom_density(aes(y = after_stat(density), fill = group),
                  adjust = adjust,
-                 size = size,
-                 position="identity",
+                 linewidth = size,
                  alpha = alpha) +
-    # 【修改：添加均值竖线】
-    geom_vline(data = mean_vals, aes(xintercept = x, color = group),
-               linetype = "dashed", size = 0.7, show.legend = FALSE) +
-    # 【修改：更换配色】
-    scale_color_manual(values = c("#E64B35", "#4DBBD5")) +
-    scale_fill_manual(values = c("#E64B35", "#4DBBD5")) +
-    theme_bw() + 
-    theme(panel.grid = element_blank(),
-          legend.position = "bottom",
-          legend.title = element_text(face = "bold", size = 10),
-          panel.border = element_rect(color = "black", size = 1)) +
+    geom_vline(data = median_vals,
+               aes(xintercept = x, colour = group),
+               linetype = "dotdash", linewidth = size, show.legend = FALSE) +
+    scale_color_manual(values = c("#1b9e77", "#d95f02")) +
+    scale_fill_manual(values = c("#1b9e77", "#d95f02")) +
+    theme_minimal(base_size = 10) +
+    theme(
+      panel.grid.minor = element_blank(),
+      legend.position = "top",
+      legend.title = element_text(face = "bold", size = 9),
+      plot.title = element_text(face = "bold", hjust = 0.5)
+    ) +
     labs(title = paste(cluster, "-", gene),
-         x = name_assays_expression)
+         x = name_assays_expression,
+         y = "Density")
 }

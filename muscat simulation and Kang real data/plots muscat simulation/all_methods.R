@@ -2,14 +2,14 @@ library(RColorBrewer)
 
 # 颜色配置
 all_colours = c(
-  brewer.pal(6, "Reds")[6:2],     # distinct 5种
-  brewer.pal(5, "Blues")[5:2],    # edgeR 4种
-  brewer.pal(7, "Greens")[7:2],   # limma 6种
-  brewer.pal(4, "Greys")[4:2],    # MM 3种
-  brewer.pal(5, "RdPu")[5:2],     # scDD-KS 4种
-  brewer.pal(5, "BuPu")[5:2],     # scDD-perm 4种
-  brewer.pal(3, "Oranges")[3:2],  # ORM 2种
-  brewer.pal(3, "Purples")[3:2]   # Seurat 2种
+  brewer.pal(6, "Reds")[6:2],                               # distinct 5种
+  brewer.pal(5, "Blues")[5:2],                              # edgeR 4种
+  brewer.pal(7, "Greens")[7:2],                             # limma 6种
+  brewer.pal(4, "Greys")[4:2],                              # MM 3种
+  brewer.pal(5, "RdPu")[5:2],                               # scDD-KS 4种
+  brewer.pal(5, "BuPu")[5:2],                               # scDD-perm 4种
+  colorRampPalette(brewer.pal(9, "Oranges"))(5),            # ORM 5种
+  brewer.pal(3, "Purples")[3:2]                             # Seurat 2种
 )
 
 # 方法列表
@@ -40,8 +40,11 @@ all_methods = c(
   ",permscdd.cpm",
   ",permscdd.linnorm",
   ",permscdd.vstresiduals",
-  ",orm.cpm",           # ORM只有cpm
-  ",orm.logcounts",     # ORM只有logcounts
+  ",orm.basics",
+  ",orm.cpm",
+  ",orm.linnorm",
+  ",orm.logcounts",
+  ",orm.vstresiduals",
   ",seurat.cpm",        # Seurat只有cpm
   ",seurat.logcounts"   # Seurat只有logcounts
 )
@@ -74,8 +77,11 @@ methods_names = c(
   "scDD-perm.cpm",
   "scDD-perm.linnorm",
   "scDD-perm.vstresiduals",
+  "ORM.basics",
   "ORM.cpm",
+  "ORM.linnorm",
   "ORM.logcounts",
+  "ORM.vstresiduals",
   "Seurat.cpm",
   "Seurat.logcounts"
 )
@@ -86,8 +92,7 @@ all_methods = all_methods[ordering]
 methods_names = methods_names[ordering]
 all_colours = all_colours[ordering]
 
-# 排除permscdd的版本（绘图用）
-exclude_perm = !grepl("permscdd|scDD-perm", methods_names)
-all_methods_plot = all_methods[exclude_perm]
-methods_names_plot = methods_names[exclude_perm]
-all_colours_plot = all_colours[exclude_perm]
+# 绘图用的完整方法列表（包含permscdd）
+all_methods_plot = all_methods
+methods_names_plot = methods_names
+all_colours_plot = all_colours
